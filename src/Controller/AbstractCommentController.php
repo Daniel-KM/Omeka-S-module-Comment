@@ -14,6 +14,11 @@ use Omeka\Api\Exception\NotFoundException;
 
 abstract class AbstractCommentController extends AbstractActionController
 {
+    /**
+     * Hours after its creation during which a guest account is still checked.
+     */
+    const GUEST_TRUST_HOURS = 48;
+
     protected $approbators = [
         \Omeka\Permissions\Acl::ROLE_GLOBAL_ADMIN,
         \Omeka\Permissions\Acl::ROLE_SITE_ADMIN,
@@ -711,6 +716,19 @@ abstract class AbstractCommentController extends AbstractActionController
     }
 
     /**
+     * A guest account created recently is not trusted yet: a bot may register
+     * one, so the checks on the content and on the ip still apply to it.
+     *
+     * @param \Omeka\Entity\User|null $user
+     */
+    protected function isRecentGuest($user): bool
+    {
+        return $user
+            && $user->getRole() === 'guest'
+            && $user->getCreated() >= new \DateTime('-' . self::GUEST_TRUST_HOURS . ' hours');
+    }
+
+    /**
      * Check if a comment is a spam.
      *
      * If Akismet is not installed, return false.
@@ -726,8 +744,11 @@ abstract class AbstractCommentController extends AbstractActionController
         }
 
         // Logged-in users are trusted: they are not the spam surface, so the
-        // client and server spam checks apply to anonymous submissions only.
-        if (empty($this->identity())) {
+        // client and server spam checks apply to anonymous submissions only,
+        // except for a recent guest, checked on the content and the ip.
+        $user = $this->identity();
+        $isRecentGuest = $this->isRecentGuest($user);
+        if (empty($user) || $isRecentGuest) {
             $settings = $this->settings();
             $session = new \Laminas\Session\Container('Comment');
             $currentIp = $this->getClientIp();
@@ -753,6 +774,11 @@ abstract class AbstractCommentController extends AbstractActionController
                 'minDelay' => (int) ($settings->get('spamguard_min_delay') ?? 1),
                 'rateLimitSeconds' => (int) ($settings->get('spamguard_rate_limit_seconds') ?? 10),
             ];
+            // The form of a logged-in user carries no trap, no load time and no
+            // proof of work.
+            if ($isRecentGuest) {
+                $context = ['formLoadedAt' => 0, 'honeypot' => '', 'powSkip' => true, 'prevSubmitAt' => 0] + $context;
+            }
             $reasons = $this->spamChecker->check($context);
             if ($reasons) {
                 $this->logger()->warn(
