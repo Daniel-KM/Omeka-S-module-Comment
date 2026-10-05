@@ -511,6 +511,13 @@ class CommentAdapter extends AbstractEntityAdapter
             $oldSpam = $entity->isSpam();
             if ($request->getOperation() === Request::UPDATE && $newSpam !== $oldSpam) {
                 $entity->addHistoryEntry($newSpam ? 'spam' : 'unspam', [], $userId);
+                // With the module SpamGuard, report the decision of the admin
+                // to its journal, so a spam counts in the reputation of the ip
+                // and a false positive cancels it.
+                $services = $this->getServiceLocator();
+                if ($services->has('SpamGuard\SpamLog')) {
+                    $services->get('SpamGuard\SpamLog')->record($entity->getIp(), 'comment', ['admin'], $newSpam);
+                }
             }
             $entity->setSpam($newSpam);
         }
