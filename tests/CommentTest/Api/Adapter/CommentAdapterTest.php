@@ -531,4 +531,25 @@ class CommentAdapterTest extends AbstractHttpControllerTestCase
         // Should not have validation errors.
         $this->assertFalse($errorStore->hasErrors());
     }
+
+    public function testAdminSpamDecisionIsReportedToSpamGuard(): void
+    {
+        $services = $this->getServiceLocator();
+        if (!$services->has('SpamGuard\SpamLog')) {
+            $this->markTestSkipped('Requires SpamGuard module.');
+        }
+        $item = $this->createItem();
+        $comment = $this->createComment($item->id(), ['spam' => true]);
+        $connection = $services->get('Omeka\Connection');
+        $connection->executeStatement('DELETE FROM `spam_log` WHERE `source` = :s', ['s' => 'comment']);
+
+        $this->api()->update('comments', $comment->id(), ['o:spam' => false], [], ['isPartial' => true]);
+
+        $row = $connection->executeQuery(
+            'SELECT `reasons`, `is_spam` FROM `spam_log` WHERE `source` = :s ORDER BY `id` DESC',
+            ['s' => 'comment']
+        )->fetchAssociative();
+        $this->assertSame('admin', $row['reasons']);
+        $this->assertSame(0, (int) $row['is_spam']);
+    }
 }
