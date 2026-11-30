@@ -73,7 +73,60 @@ var Comment = {
     },
 
     handleReply: function(event) {
-        Comment.moveForm(event);
+        if ($('#comment-form').length) {
+            Comment.moveForm(event);
+            return;
+        }
+        Comment.loadForm().then(function() {
+            Comment.moveForm(event);
+        });
+    },
+
+    /**
+     * Load the form of an anonymous visitor, that is not rendered with the
+     * page, so no session is created for the visitors who only read it.
+     */
+    loadForm: function() {
+        const lazy = $('.comment-form-lazy').first();
+        if (!lazy.length) {
+            return Promise.resolve();
+        }
+        lazy.find('.comment-form-load').prop('disabled', true);
+        return fetch(lazy.data('url'), {
+            credentials: 'same-origin',
+            headers: {'X-Requested-With': 'XMLHttpRequest'},
+        })
+            .then(function(response) {
+                return response.ok ? response.text() : '';
+            })
+            .then(function(html) {
+                if (html.trim() === '') {
+                    lazy.find('.comment-form-load').prop('disabled', false);
+                    return;
+                }
+                const form = $(html);
+                lazy.replaceWith(form);
+                Comment.bindForm(form, true);
+            });
+    },
+
+    bindForm: function(root, withPow) {
+        const scope = $(root);
+        scope.find('.comment-form button').on('click', function(e) {
+            e.preventDefault();
+            Comment.validate($(this).closest('form'));
+        });
+        scope.find('.comment-form').on('submit', function(e) {
+            e.preventDefault();
+            Comment.validate($(this));
+        });
+        Comment.initIdentityMode();
+        // On page load, the proof-of-work is started by its own script.
+        if (withPow && window.CommentPow) {
+            scope.find('form[data-pow-salt]').each(function() {
+                window.CommentPow.setupForm(this);
+            });
+        }
     },
 
     finalizeMove: function() {
@@ -296,17 +349,13 @@ var Comment = {
         $('.comment-unflag').click(Comment.unflag);
         $('.comment-subscribe:not(.comment-login').click(Comment.subscribeResource);
 
-        // Initialize identity mode toggle (account/alias/anonymous).
-        Comment.initIdentityMode();
+        // Initialize the form and the identity mode toggle (account, alias,
+        // anonymous).
+        Comment.bindForm(document, false);
 
-        $('.comment-form button').on('click', function(e) {
+        $(document).on('click', '.comment-form-load', function(e) {
             e.preventDefault();
-            Comment.validate($(this).closest('form'));
-        });
-
-        $('.comment-form').submit(function(e) {
-            e.preventDefault();
-            Comment.validate($(this));
+            Comment.loadForm();
         });
 
         document.addEventListener('o:jsend-success', function(event) {
@@ -374,6 +423,15 @@ var Comment = {
         const forms = document.querySelectorAll('form[data-pow-salt]');
         forms.forEach(setupForm);
     }
+
+    // Used for the forms loaded on demand.
+    window.CommentPow = {
+        setupForm: function (form) {
+            if (window.crypto && window.crypto.subtle) {
+                setupForm(form);
+            }
+        },
+    };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

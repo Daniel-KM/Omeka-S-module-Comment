@@ -44,12 +44,10 @@ class CommentForm extends Form
 
     public function init(): void
     {
-        // Remove the auto-added csrf from omeka initializer since we use a
-        // custom one with shorter timeout (1h vs 12h) and resource-specific
-        // name (allows multiple forms per page).
+        // Replaced by a csrf by resource. The input filter must not be used
+        // before the end: its defaults are attached on first call only.
         if ($this->has('csrf')) {
             $this->remove('csrf');
-            $this->getInputFilter()->remove('csrf');
         }
 
         $resourceId = $this->getOption('resource_id');
@@ -92,6 +90,8 @@ class CommentForm extends Form
                 'options' => [
                     'label' => 'Comment as', // @translate
                     'value_options' => $identityOptions,
+                    // The controller falls back to the account.
+                    'disable_inarray_validator' => true,
                 ],
                 'attributes' => [
                     'id' => 'comment-identity-mode',
@@ -316,10 +316,6 @@ class CommentForm extends Form
                                 'value' => '',
                             ],
                         ]);
-                    $this->getInputFilter()->add([
-                        'name' => 'pow_nonce',
-                        'required' => false,
-                    ]);
                 }
             }
         }
@@ -349,16 +345,7 @@ class CommentForm extends Form
                     'required' => true,
                 ],
             ])
-            // Custom CSRF with shorter timeout (1h) and resource-specific name.
-            ->add([
-                'type' => Element\Csrf::class,
-                'name' => sprintf('csrf_%s', $resourceId),
-                'options' => [
-                    'csrf_options' => [
-                        'timeout' => 3600
-                    ]
-                ]
-            ])
+            ->add(self::csrfElementSpec((int) $resourceId))
             ->add([
                 'type' => Element\Button::class,
                 'name' => 'submit',
@@ -372,17 +359,46 @@ class CommentForm extends Form
                 ],
             ]);
 
-        $this->getInputFilter()
+        $inputFilter = $this->getInputFilter()
             ->add([
                 'name' => 'o:website',
                 'required' => false,
             ]);
+        // The controller checks the email of an alias.
+        if ($this->has('o:email') && !$this->get('o:email')->getAttribute('required')) {
+            $inputFilter->get('o:email')->setRequired(false);
+        }
+        if ($this->has('comment_identity_mode')) {
+            $inputFilter->get('comment_identity_mode')->setRequired(false);
+        }
+        if ($this->has('pow_nonce')) {
+            $inputFilter->add([
+                'name' => 'pow_nonce',
+                'required' => false,
+            ]);
+        }
     }
 
     public function setFallbackSettings(FallbackSettings $fallbackSettings): self
     {
         $this->fallbackSettings = $fallbackSettings;
         return $this;
+    }
+
+    /**
+     * Get the csrf element of a resource.
+     */
+    public static function csrfElementSpec(int $resourceId): array
+    {
+        return [
+            'type' => Element\Csrf::class,
+            'name' => sprintf('csrf_%s', $resourceId),
+            'options' => [
+                'csrf_options' => [
+                    'timeout' => 3600,
+                ],
+            ],
+        ];
     }
 
     public function setFormElementManager(FormElementManager $formElementManager): self

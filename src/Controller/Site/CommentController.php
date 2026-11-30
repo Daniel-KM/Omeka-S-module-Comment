@@ -14,6 +14,42 @@ class CommentController extends AbstractCommentController
         return $this->forward()->dispatch('Comment\Controller\Site\Guest', $params);
     }
 
+    /**
+     * Render the comment form for an anonymous visitor, loaded on demand.
+     *
+     * The form stores a csrf token and the anti-spam data in the session, so
+     * it is not rendered with the resource page.
+     */
+    public function formAction()
+    {
+        $response = $this->getResponse();
+        $response->getHeaders()
+            ->addHeaderLine('Content-Type', 'text/html; charset=utf-8')
+            ->addHeaderLine('Cache-Control', 'no-store')
+            ->addHeaderLine('X-Robots-Tag', 'noindex, nofollow');
+
+        try {
+            $resource = $this->api()->read('resources', (int) $this->params()->fromQuery('resource_id'))->getContent();
+        } catch (\Throwable $e) {
+            return $response;
+        }
+
+        // The path is the url of the page of the resource, used to come back.
+        $path = (string) $this->params()->fromQuery('path');
+        $uri = $this->getRequest()->getUri();
+        $base = $uri->getScheme() . '://' . $uri->getHost() . ($uri->getPort() ? ':' . $uri->getPort() : '') . '/';
+        if (strpos($path, $base) !== 0) {
+            $path = null;
+        }
+
+        $viewHelpers = $this->getEvent()->getApplication()->getServiceManager()->get('ViewHelperManager');
+        $response->setContent($viewHelpers->get('commentForm')($resource, [
+            'lazy' => false,
+            'path' => $path,
+        ]));
+        return $response;
+    }
+
     public function browseAction()
     {
         $user = $this->identity();

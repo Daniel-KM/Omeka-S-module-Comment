@@ -199,7 +199,7 @@ class Module extends AbstractModule
             if ($anonymousAllowComment) {
                 $entityRights = ['read', 'create', 'update'];
                 $adapterRights = ['search', 'read', 'create', 'update'];
-                $controllerRights = ['browse', 'show', 'flag', 'add'];
+                $controllerRights = ['browse', 'show', 'flag', 'add', 'form'];
                 // Anonymous can never edit, it is a non-sense.
             } else {
                 $entityRights = ['read', 'update'];
@@ -216,7 +216,7 @@ class Module extends AbstractModule
             // Identified users can comment. Reviewer and above can approve.
             ->allow($roles, [Comment::class], ['read', 'create', 'update'])
             ->allow($roles, [Api\Adapter\CommentAdapter::class], ['search', 'read', 'create', 'update'])
-            ->allow($roles, [Controller\Site\CommentController::class], ['browse', 'show', 'flag', 'add', 'subscription', 'subscribe-resource', 'mark-as-read'])
+            ->allow($roles, [Controller\Site\CommentController::class], ['browse', 'show', 'flag', 'add', 'form', 'subscription', 'subscribe-resource', 'mark-as-read'])
             ->allow($roles, [Controller\Admin\CommentController::class], ['browse', 'flag', 'add', 'show-details'])
             // Identified users can subscribe to comments.
             // There is no update, only delete.

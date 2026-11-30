@@ -34,8 +34,21 @@ class CommentForm extends AbstractHelper
         $fallbackSetting = $plugins->get('fallbackSetting');
 
         $user = $view->identity();
-        $path = $view->serverUrl(true);
+        $path = $options['path'] ?? $view->serverUrl(true);
         $siteSlug = $view->params()->fromRoute('site-slug');
+
+        // For an anonymous visitor, the form is loaded on demand, because it
+        // stores a csrf token and the anti-spam data in the session: so a
+        // session is created only for the visitors who want to comment.
+        if (empty($user) && $siteSlug && ($options['lazy'] ?? true)) {
+            return $view->partial('common/comment-form-lazy', [
+                'resource' => $resource,
+                'url' => $view->url('site/comment', ['site-slug' => $siteSlug, 'action' => 'form'], ['query' => [
+                    'resource_id' => $resource->id(),
+                    'path' => $path,
+                ]]),
+            ]);
+        }
 
         // Stamp the session when the form is rendered for an anonymous visitor:
         // the load time (too fast) and the proof-of-work salt are checked on
@@ -51,17 +64,16 @@ class CommentForm extends AbstractHelper
             }
         }
 
+        // The options are passed on creation, so the form is initialized once,
+        // with the csrf element named with the resource id.
         /** @var \Comment\Form\CommentForm $form */
-        $form = $this->formElementManager->get(\Comment\Form\CommentForm::class);
-        $form
-            ->setOptions([
-                'site_slug' => $siteSlug,
-                'resource_id' => $resource->id(),
-                'user' => $user,
-                'path' => $path,
-                'pow_salt' => $powSalt,
-            ])
-            ->init();
+        $form = $this->formElementManager->get(\Comment\Form\CommentForm::class, [
+            'site_slug' => $siteSlug,
+            'resource_id' => $resource->id(),
+            'user' => $user,
+            'path' => $path,
+            'pow_salt' => $powSalt,
+        ]);
 
         $label = $options['label'] ?? (string) $fallbackSetting('comment_label', ['site', 'global']);
         $structure = $options['structure'] ?? (string) $fallbackSetting('comment_structure', ['site', 'global'], 'flat');
@@ -85,6 +97,7 @@ class CommentForm extends AbstractHelper
             'parentId' => null,
             'template'  => $template,
         ] + $options;
+        unset($args['lazy']);
 
         return $view->partial($template, $args);
     }
