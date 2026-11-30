@@ -123,6 +123,67 @@ class CommentFormTest extends AbstractHttpControllerTestCase
         $this->assertTrue($this->form->has('csrf_1'));
     }
 
+    public function testDeferredTokensKeepTheSessionUnused(): void
+    {
+        $form = $this->getApplication()->getServiceManager()->get('FormElementManager')
+            ->get(CommentForm::class, [
+                'site_slug' => 'test',
+                'resource_id' => 1,
+                'user' => null,
+                'path' => '/s/test/item/1',
+                'token_url' => '/s/test/comment/token?resource_id=1',
+            ]);
+        $this->assertSame('/s/test/comment/token?resource_id=1', $form->getAttribute('data-token-url'));
+        $this->assertNotInstanceOf(\Laminas\Form\Element\Csrf::class, $form->get('csrf_1'));
+        $this->assertSame('', $form->get('csrf_1')->getValue());
+        $this->assertTrue($form->has('pow_nonce'));
+        $this->assertInstanceOf(\Laminas\Form\Element\Csrf::class, $this->form->get('csrf_1'));
+    }
+
+    /**
+     * The input filter is attached after all elements, so they are validated.
+     */
+    public function testMissingCsrfIsInvalid(): void
+    {
+        $this->form->setData([
+            'resource_id' => 1,
+            'path' => '/s/test/item/1',
+            'o:email' => 'test@example.org',
+            'o:body' => 'Body',
+            'csrf_1' => '',
+        ]);
+        $this->assertFalse($this->form->isValid());
+        $this->assertArrayHasKey('csrf_1', $this->form->getMessages());
+    }
+
+    public function testFabricatedCsrfIsInvalid(): void
+    {
+        $this->form->setData([
+            'resource_id' => 1,
+            'path' => '/s/test/item/1',
+            'o:email' => 'test@example.org',
+            'o:body' => 'Body',
+            'csrf_1' => 'deadbeefdeadbeefdeadbeefdeadbeef-forged',
+        ]);
+        $this->assertFalse($this->form->isValid());
+        $this->assertArrayHasKey('csrf_1', $this->form->getMessages());
+    }
+
+    public function testInvalidEmailIsInvalidWithValidCsrf(): void
+    {
+        $this->form->setData([
+            'resource_id' => 1,
+            'path' => '/s/test/item/1',
+            'o:email' => 'not-an-email',
+            'o:body' => 'Body',
+            'csrf_1' => $this->form->get('csrf_1')->getValue(),
+        ]);
+        $this->assertFalse($this->form->isValid());
+        $messages = $this->form->getMessages();
+        $this->assertArrayHasKey('o:email', $messages);
+        $this->assertArrayNotHasKey('csrf_1', $messages);
+    }
+
     public function testFormDoesNotHaveAutoAddedCsrf(): void
     {
         // The auto-added 'csrf' from Omeka initializer should be removed.

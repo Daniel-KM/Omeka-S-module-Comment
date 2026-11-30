@@ -92,6 +92,17 @@ trait CommentTestTrait
     /**
      * Logout current user.
      */
+    /**
+     * Get the csrf token of the comment form of a resource, valid in the
+     * session of the test.
+     */
+    protected function csrfToken(int $resourceId): string
+    {
+        return (new \Laminas\Form\Factory())
+            ->create(\Comment\Form\CommentForm::csrfElementSpec($resourceId))
+            ->getValue();
+    }
+
     protected function logout(): void
     {
         $auth = $this->getServiceLocator()->get('Omeka\AuthenticationService');

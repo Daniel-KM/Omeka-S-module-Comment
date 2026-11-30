@@ -55,12 +55,39 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
     // These don't require ACL reconfiguration.
     // =========================================================================
 
+    public function testTokenIssuesCsrfAndProofOfWorkSalt(): void
+    {
+        $item = $this->createItem();
+        $this->getServiceLocator()->get('Omeka\Settings')->set('comment_pow_skip', false);
+
+        $this->dispatch('/s/test-site/comment/token?resource_id=' . $item->id());
+        $this->assertResponseStatusCode(200);
+        $tokens = json_decode($this->getResponse()->getContent(), true);
+        $this->assertNotEmpty($tokens['csrf']);
+        $this->assertMatchesRegularExpression('~^[0-9a-f]{32}$~', $tokens['pow_salt']);
+
+        $session = new \Laminas\Session\Container('Comment');
+        $this->assertSame($tokens['pow_salt'], $session->pow_salt);
+        $this->assertGreaterThan(0, $session->form_loaded_at);
+
+        // The token is the one checked by the csrf element of the form.
+        $csrf = (new \Laminas\Form\Factory())->create(\Comment\Form\CommentForm::csrfElementSpec($item->id()));
+        $this->assertTrue($csrf->getCsrfValidator()->isValid($tokens['csrf']));
+    }
+
+    public function testTokenOfUnknownResourceIsNotFound(): void
+    {
+        $this->dispatch('/s/test-site/comment/token?resource_id=999999');
+        $this->assertResponseStatusCode(404);
+    }
+
     public function testLoggedInUserCanComment(): void
     {
         $item = $this->createItem();
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Admin comment',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -78,6 +105,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Admin comment',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -97,6 +125,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Admin comment',
             'path' => '/s/test-site/item/' . $item->id(),
             // No legal_agreement needed for logged-in users.
@@ -114,6 +143,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         // Submit with honeypot field filled (bot behavior).
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Spam comment',
             'path' => '/s/test-site/item/' . $item->id(),
             'o:check' => 'I am a bot',
@@ -128,6 +158,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => '',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -177,6 +208,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Test comment',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -201,6 +233,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         // Third comment should be blocked.
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Third comment',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -225,6 +258,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         // Third comment should be allowed (limit is 5).
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Third comment within limit',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -256,6 +290,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         $item = $this->createItem();
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Admin comment should bypass moderation',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -281,6 +316,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment that should auto-subscribe',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -304,6 +340,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Second comment on same resource',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -330,6 +367,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment with account mode',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'account',
@@ -358,6 +396,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment with alias mode',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'alias',
@@ -391,6 +430,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment with alias mode without email',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'alias',
@@ -423,6 +463,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment with alias mode no name',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'alias',
@@ -455,6 +496,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         // Try to use alias mode when setting is disabled.
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment trying to use alias',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'alias',
@@ -484,6 +526,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         // Submit without specifying identity mode (should default to account).
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment without specifying mode',
             'path' => '/s/test-site/item/' . $item->id(),
         ]);
@@ -515,6 +558,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
 
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Anonymous comment',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'anonymous',
@@ -551,6 +595,7 @@ class CommentControllerTest extends AbstractHttpControllerTestCase
         // Try to use anonymous mode when setting is disabled.
         $this->dispatch('/s/test-site/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment trying to be anonymous',
             'path' => '/s/test-site/item/' . $item->id(),
             'comment_identity_mode' => 'anonymous',

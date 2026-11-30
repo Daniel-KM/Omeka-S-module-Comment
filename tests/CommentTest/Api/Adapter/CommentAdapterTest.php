@@ -106,6 +106,48 @@ class CommentAdapterTest extends AbstractHttpControllerTestCase
         $this->assertEquals($item1->id(), $comment->resource()->id());
     }
 
+    public function testSearchByIdsSeparatedByCommas(): void
+    {
+        $item = $this->createItem();
+        $ids = [
+            $this->createComment($item->id())->id(),
+            $this->createComment($item->id())->id(),
+            $this->createComment($item->id())->id(),
+        ];
+
+        $response = $this->api()->search('comments', [
+            'id' => $ids[0] . ',' . $ids[2],
+        ], ['returnScalar' => 'id']);
+
+        $this->assertEqualsCanonicalizing([$ids[0], $ids[2]], array_values($response->getContent()));
+    }
+
+    public function testSearchSkipsEmptyIdsAndUsesZeroForNoOwner(): void
+    {
+        $item = $this->createItem();
+        $owned = $this->createComment($item->id())->id();
+        $anonymous = $this->createComment($item->id())->id();
+        $entityManager = $this->getEntityManager();
+        $entityManager->find(\Comment\Entity\Comment::class, $anonymous)->setOwner(null);
+        $entityManager->flush();
+
+        $search = fn (array $query) => array_values($this->api()
+            ->search('comments', ['resource_id' => $item->id()] + $query, ['returnScalar' => 'id'])
+            ->getContent());
+
+        // An empty value, for example from an empty select, is skipped.
+        $this->assertEqualsCanonicalizing([$owned, $anonymous], $search(['owner_id' => ['']]));
+        $this->assertSame([$anonymous], $search(['owner_id' => 0]));
+        $this->assertSame([$anonymous], $search(['owner_id' => '0,']));
+        $this->assertSame([], $search(['owner_id' => 'abc']));
+
+        // A value that is not a date returns no result.
+        $this->assertSame([], $search(['created_after' => 'not a date']));
+        $this->assertCount(2, $search(['created_after' => '2000']));
+        $this->assertCount(2, $search(['created_after' => '2000-01-01T00:00:00.000Z']));
+        $this->assertSame([], $search(['created_before' => '2000-01']));
+    }
+
     public function testSearchByOwnerId(): void
     {
         $item1 = $this->createItem();

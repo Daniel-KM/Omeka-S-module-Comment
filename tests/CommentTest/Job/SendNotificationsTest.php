@@ -82,6 +82,7 @@ class SendNotificationsTest extends AbstractHttpControllerTestCase
         // Post a comment (auto-approved for admin).
         $this->dispatch('/s/test-notif/comment/add', 'POST', [
             'resource_id' => $item->id(),
+            'csrf_' . $item->id() => $this->csrfToken($item->id()),
             'o:body' => 'Comment that triggers notification',
             'path' => '/s/test-notif/item/' . $item->id(),
         ]);
