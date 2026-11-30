@@ -33,7 +33,7 @@ var Comment = {
 
         if (isAnonymous) {
             field = form.find('[name="o:email"]');
-            var email = $.trim(field.val().replace(/\s+/g, ' '));
+            var email = field.val().replace(/\s+/g, ' ').trim();
             if (Comment.validateEmail(email)) {
                 field.css('color', 'auto');
             } else {
@@ -43,7 +43,7 @@ var Comment = {
         }
 
         field = form.find('[name="o:body"]');
-        var text = $.trim(field.val().replace(/\s+/g, ' '));
+        var text = field.val().replace(/\s+/g, ' ').trim();
         if (text.length == 0) {
             field.val('');
             error = true;
@@ -328,14 +328,14 @@ var Comment = {
 };
 
 (function() {
-    $(document).ready(function() {
+    $(function() {
 
-        $('.comment-reply').click(Comment.handleReply);
-        $('.comment-edit').click(Comment.edit);
-        $('.comment-delete').click(Comment.delete);
-        $('.comment-flag').click(Comment.flag);
-        $('.comment-unflag').click(Comment.unflag);
-        $('.comment-subscribe:not(.comment-login').click(Comment.subscribeResource);
+        $('.comment-reply').on('click', Comment.handleReply);
+        $('.comment-edit').on('click', Comment.edit);
+        $('.comment-delete').on('click', Comment.delete);
+        $('.comment-flag').on('click', Comment.flag);
+        $('.comment-unflag').on('click', Comment.unflag);
+        $('.comment-subscribe:not(.comment-login)').on('click', Comment.subscribeResource);
 
         // Initialize identity mode toggle (account/alias/anonymous).
         Comment.initIdentityMode();
@@ -345,7 +345,7 @@ var Comment = {
             Comment.validate($(this).closest('form'));
         });
 
-        $('.comment-form').submit(function(e) {
+        $('.comment-form').on('submit', function(e) {
             e.preventDefault();
             Comment.validate($(this));
         });
