@@ -167,3 +167,10 @@
         margin-top:48px;
     }
 }
+
+/* Fix for Omeka S < 4.2 until Common 3.4.98. */
+#sidebar-search > .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
