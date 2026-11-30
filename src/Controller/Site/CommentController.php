@@ -54,7 +54,7 @@ class CommentController extends AbstractCommentController
     {
         $user = $this->identity();
         if (!$user) {
-            return $this->redirect()->toRoute('site/guest/anonymous', ['site-slug' => $this->params('site-slug'), 'action' => 'login'], ['query' => ['redirect' => $this->getRequest()->getRequestUri()]]);
+            return $this->redirectToLogin();
         }
 
         $this->browse()->setDefaults('comments');
@@ -92,7 +92,7 @@ class CommentController extends AbstractCommentController
     {
         $user = $this->identity();
         if (!$user) {
-            return $this->redirect()->toRoute('site/guest/anonymous', ['site-slug' => $this->params('site-slug'), 'action' => 'login'], ['query' => ['redirect' => $this->getRequest()->getRequestUri()]]);
+            return $this->redirectToLogin();
         }
 
         // Browse the subscription of the user.
@@ -124,5 +124,17 @@ class CommentController extends AbstractCommentController
         ]);
         return $view
             ->setTemplate('guest/site/guest/comment-subscription');
+    }
+
+    /**
+     * Redirect to the login page of the module Guest, else to the main one.
+     */
+    protected function redirectToLogin()
+    {
+        $query = ['query' => ['redirect_url' => $this->getRequest()->getRequestUri()]];
+        // Without the module Guest, its routes do not exist.
+        return class_exists('Guest\Module', false)
+            ? $this->redirect()->toRoute('site/guest/anonymous', ['site-slug' => $this->params('site-slug'), 'action' => 'login'], $query)
+            : $this->redirect()->toRoute('login', [], $query);
     }
 }
