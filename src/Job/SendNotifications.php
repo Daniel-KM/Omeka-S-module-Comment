@@ -2,6 +2,7 @@
 
 namespace Comment\Job;
 
+use Common\Job\Exception\RuntimeException;
 use Common\Stdlib\PsrMessage;
 use Omeka\Job\AbstractJob;
 
@@ -51,19 +52,19 @@ class SendNotifications extends AbstractJob
         $resourceId = $this->getArg('resource_id');
 
         if (!$type || !$commentId || !$resourceId) {
-            $this->logger->err('Missing required arguments.'); // @translate
-            return;
+            throw new RuntimeException('Missing required arguments.'); // @translate
         }
 
         // Retrieve the comment.
         try {
             $comment = $api->read('comments', $commentId)->getContent();
         } catch (\Throwable $e) {
-            $this->logger->err(
+            throw new RuntimeException(
                 'Comment #{comment_id} not found.', // @translate
-                ['comment_id' => $commentId]
+                ['comment_id' => $commentId],
+                0,
+                $e
             );
-            return;
         }
 
         // Skip notifications for deleted comments.
@@ -75,11 +76,12 @@ class SendNotifications extends AbstractJob
         try {
             $resource = $api->read('resources', $resourceId)->getContent();
         } catch (\Throwable $e) {
-            $this->logger->err(
+            throw new RuntimeException(
                 'Resource #{resource_id} not found.', // @translate
-                ['resource_id' => $resourceId]
+                ['resource_id' => $resourceId],
+                0,
+                $e
             );
-            return;
         }
 
         $this->initServerUrlBase();
@@ -95,7 +97,7 @@ class SendNotifications extends AbstractJob
                 $this->notifyFlagged($comment, $resource);
                 break;
             default:
-                $this->logger->err(
+                throw new RuntimeException(
                     'Unknown notification type "{type}".', // @translate
                     ['type' => $type]
                 );
@@ -178,6 +180,8 @@ class SendNotifications extends AbstractJob
 
         $replyTo = $this->resolveReplyTo($comment, false);
 
+        $sent = 0;
+        $failed = 0;
         foreach ($subscriptions as $subscription) {
             $user = $subscription->getOwner();
             if (!$user) {
@@ -189,7 +193,17 @@ class SendNotifications extends AbstractJob
                     'Failed to send email to {email}.', // @translate
                     ['email' => $user->getEmail()]
                 );
+                ++$failed;
+                continue;
             }
+            ++$sent;
+        }
+
+        if ($failed && !$sent) {
+            throw new RuntimeException(
+                'No notification was sent: {count} emails failed.', // @translate
+                ['count' => $failed]
+            );
         }
 
         $this->logger->info(
@@ -255,6 +269,8 @@ class SendNotifications extends AbstractJob
 
         $replyTo = $this->resolveReplyTo($comment, true);
 
+        $sent = 0;
+        $failed = 0;
         foreach ($emails as $email) {
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 continue;
@@ -265,7 +281,17 @@ class SendNotifications extends AbstractJob
                     'Failed to send email to {email}.', // @translate
                     ['email' => $email]
                 );
+                ++$failed;
+                continue;
             }
+            ++$sent;
+        }
+
+        if ($failed && !$sent) {
+            throw new RuntimeException(
+                'No notification was sent: {count} emails failed.', // @translate
+                ['count' => $failed]
+            );
         }
 
         $this->logger->info(
@@ -327,6 +353,8 @@ class SendNotifications extends AbstractJob
 
         $replyTo = $this->resolveReplyTo($comment, true);
 
+        $sent = 0;
+        $failed = 0;
         foreach ($emails as $email) {
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 continue;
@@ -337,7 +365,17 @@ class SendNotifications extends AbstractJob
                     'Failed to send email to {email}.', // @translate
                     ['email' => $email]
                 );
+                ++$failed;
+                continue;
             }
+            ++$sent;
+        }
+
+        if ($failed && !$sent) {
+            throw new RuntimeException(
+                'No notification was sent: {count} emails failed.', // @translate
+                ['count' => $failed]
+            );
         }
 
         $this->logger->info(
