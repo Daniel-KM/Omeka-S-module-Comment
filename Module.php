@@ -777,6 +777,12 @@ class Module extends AbstractModule
      */
     protected function viewShowForResourcePublic(Event $event, string $beforeOrAfter): void
     {
+        // The theme manages the resource page blocks, so the blocks of the
+        // module are used instead.
+        $currentTheme = $this->getServiceLocator()->get('Omeka\Site\ThemeManager')->getCurrentTheme();
+        if (method_exists($currentTheme, 'isConfigurableResourcePageBlocks') && $currentTheme->isConfigurableResourcePageBlocks()) {
+            return;
+        }
         /**
          * @var \Omeka\Api\Manager $api
          * @var \Omeka\Mvc\Status $status
