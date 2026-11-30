@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 00:00+0000\n"
+"POT-Creation-Date: 2026-11-30 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language: br\n"
@@ -106,7 +106,7 @@ msgstr "Kemenadenn goullo."
 
 #: src/Controller/Admin/CommentController.php:88
 msgid "Too long message."
-msgstr "Kelaouenn re hir."
+msgstr "Kemennadenn re hir."
 
 #: src/Controller/Admin/CommentController.php:96
 msgid "Reply to your comment"
@@ -762,7 +762,7 @@ msgstr "Danvezioù a c'haller evezhiañ"
 
 #: src/Form/QuickSearchForm.php:72 src/Form/SettingsFieldset.php:38
 msgid "Digital objects"
-msgstr "Traoù niverel"
+msgstr "Objedoù niverel"
 
 #: src/Form/SettingsFieldset.php:48
 msgid "Allow public to view comments"
@@ -1090,7 +1090,7 @@ msgstr "An implijer-mañ en deus enskrivet dija d'ar vammenn-mañ."
 #: src/Controller/Admin/CommentController.php:131
 #, python-brace-format
 msgid "Message successfully sent to {email}."
-msgstr "Kelaouenn kaset gant berzh da {email}."
+msgstr "Kemennadenn kaset gant berzh da {email}."
 
 #: src/Controller/Admin/CommentController.php:224
 msgid "Comment permanently deleted."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 00:00+0000\n"
+"POT-Creation-Date: 2026-11-30 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,54 +33,54 @@ msgid ""
 "the license %3$sCC BY-SA%2$s."
 msgstr ""
 
-#: Module.php:906 Module.php:925
+#: Module.php:912 Module.php:931
 msgid "Has comments"
 msgstr ""
 
-#: Module.php:907 Module.php:926 Module.php:939
+#: Module.php:913 Module.php:932 Module.php:945
 msgid "true"
 msgstr ""
 
-#: Module.php:931
+#: Module.php:937
 msgid "Approved"
 msgstr ""
 
-#: Module.php:932
+#: Module.php:938
 msgid "Flagged"
 msgstr ""
 
-#: Module.php:933
+#: Module.php:939
 msgid "Is spam"
 msgstr ""
 
-#: Module.php:938
+#: Module.php:944
 msgid "false"
 msgstr ""
 
-#: Module.php:1036 view/guest/site/guest/comment-browse.phtml:59
+#: Module.php:1042 view/guest/site/guest/comment-browse.phtml:59
 #: view/guest/site/guest/widget/comment-browse.phtml:16
 msgid "My comments"
 msgstr ""
 
-#: Module.php:1040
+#: Module.php:1046
 msgid "Subscription"
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:263
+#: src/Controller/AbstractCommentController.php:268
 msgid "There is issue in your comment."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:317
+#: src/Controller/AbstractCommentController.php:322
 msgid ""
 "Comment was added to the resource. It will be displayed definitely when "
 "approved."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:430
+#: src/Controller/AbstractCommentController.php:435
 msgid "Comment was updated. It will be displayed definitely when approved."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:509
+#: src/Controller/AbstractCommentController.php:514
 msgid "Comment successfully deleted."
 msgstr ""
 
@@ -416,6 +416,21 @@ msgstr ""
 msgid "New comment notifications are now available for subscribed users."
 msgstr ""
 
+#: data/scripts/upgrade.php:358
+msgid ""
+"The theme of these sites manages the resource page blocks, so the module is "
+"no more displayed via the events in the resource pages, but its blocks are "
+"not placed: {sites}. Add the blocks of the module in the resource pages of "
+"these sites, if needed."
+msgstr ""
+
+#: data/scripts/upgrade.php:373
+msgid ""
+"Since version 3.4.19, the anonymous comments were wrongly marked as spam. "
+"Check the comments marked as spam since then and approve the valid ones "
+"({count}): {ids}."
+msgstr ""
+
 #: view/guest/site/guest/comment-subscription.phtml:78
 #, php-format
 msgid "%d resources"
@@ -426,7 +441,7 @@ msgstr ""
 msgid "%d comments"
 msgstr ""
 
-#: src/Job/SendNotifications.php:54
+#: src/Job/SendNotifications.php:55
 msgid "Missing required arguments."
 msgstr ""
 
@@ -434,20 +449,20 @@ msgstr ""
 msgid "Comment #{comment_id} not found."
 msgstr ""
 
-#: src/Job/SendNotifications.php:79
+#: src/Job/SendNotifications.php:80
 msgid "Resource #{resource_id} not found."
 msgstr ""
 
-#: src/Job/SendNotifications.php:99
+#: src/Job/SendNotifications.php:101
 msgid "Unknown notification type \"{type}\"."
 msgstr ""
 
-#: src/Job/SendNotifications.php:152 src/Form/SettingsFieldset.php:151
+#: src/Job/SendNotifications.php:154 src/Form/SettingsFieldset.php:151
 #: config/module.config.php:292
 msgid "[{site_name}] New comment"
 msgstr ""
 
-#: src/Job/SendNotifications.php:154 src/Form/SettingsFieldset.php:164
+#: src/Job/SendNotifications.php:156 src/Form/SettingsFieldset.php:164
 #: config/module.config.php:293
 msgid ""
 "Hi,\n"
@@ -459,21 +474,26 @@ msgid ""
 "Sincerely,"
 msgstr ""
 
-#: src/Job/SendNotifications.php:189 src/Job/SendNotifications.php:265
-#: src/Job/SendNotifications.php:337
+#: src/Job/SendNotifications.php:193 src/Job/SendNotifications.php:281
+#: src/Job/SendNotifications.php:365
 msgid "Failed to send email to {email}."
 msgstr ""
 
-#: src/Job/SendNotifications.php:196
+#: src/Job/SendNotifications.php:204 src/Job/SendNotifications.php:292
+#: src/Job/SendNotifications.php:376
+msgid "No notification was sent: {count} emails failed."
+msgstr ""
+
+#: src/Job/SendNotifications.php:210
 msgid "Sent subscriber notifications for comment #{comment_id}."
 msgstr ""
 
-#: src/Job/SendNotifications.php:218 src/Form/SettingsFieldset.php:186
+#: src/Job/SendNotifications.php:232 src/Form/SettingsFieldset.php:186
 #: config/module.config.php:302
 msgid "[{site_name}] New public comment"
 msgstr ""
 
-#: src/Job/SendNotifications.php:220
+#: src/Job/SendNotifications.php:234
 msgid ""
 "A comment was added to resource #{resource_id} ({resource_title}).\n"
 "\n"
@@ -486,16 +506,16 @@ msgid ""
 "Admin page: {admin_url}"
 msgstr ""
 
-#: src/Job/SendNotifications.php:272
+#: src/Job/SendNotifications.php:298
 msgid "Sent moderator notifications for comment #{comment_id}."
 msgstr ""
 
-#: src/Job/SendNotifications.php:294 src/Form/SettingsFieldset.php:222
+#: src/Job/SendNotifications.php:320 src/Form/SettingsFieldset.php:222
 #: config/module.config.php:313
 msgid "[{site_name}] Comment flagged for review"
 msgstr ""
 
-#: src/Job/SendNotifications.php:296 src/Form/SettingsFieldset.php:235
+#: src/Job/SendNotifications.php:322 src/Form/SettingsFieldset.php:235
 #: config/module.config.php:314
 msgid ""
 "A comment has been flagged for review.\n"
@@ -509,7 +529,7 @@ msgid ""
 "Review at: {admin_url}"
 msgstr ""
 
-#: src/Job/SendNotifications.php:344
+#: src/Job/SendNotifications.php:382
 msgid "Sent flagged comment notifications for comment #{comment_id}."
 msgstr ""
 
@@ -614,15 +634,15 @@ msgstr ""
 msgid "Button to subscribe to comments"
 msgstr ""
 
-#: src/Form/CommentForm.php:82
+#: src/Form/CommentForm.php:80
 msgid "Use an alias"
 msgstr ""
 
-#: src/Form/CommentForm.php:85
+#: src/Form/CommentForm.php:83
 msgid "Comment anonymously"
 msgstr ""
 
-#: src/Form/CommentForm.php:93
+#: src/Form/CommentForm.php:91
 msgid "Comment as"
 msgstr ""
 
@@ -693,7 +713,7 @@ msgstr ""
 msgid "Set the string to check"
 msgstr ""
 
-#: src/Form/CommentForm.php:366
+#: src/Form/CommentForm.php:351
 msgid "Comment it!"
 msgstr ""
 
@@ -970,20 +990,20 @@ msgstr ""
 msgid "Send message"
 msgstr ""
 
-#: src/Api/Adapter/CommentAdapter.php:557
+#: src/Api/Adapter/CommentAdapter.php:564
 msgid "The ip cannot be empty."
 msgstr ""
 
-#: src/Api/Adapter/CommentAdapter.php:561
+#: src/Api/Adapter/CommentAdapter.php:568
 msgid "The user agent cannot be empty."
 msgstr ""
 
-#: src/Api/Adapter/CommentAdapter.php:566
+#: src/Api/Adapter/CommentAdapter.php:573
 msgid "The body cannot be empty."
 msgstr ""
 
-#: src/Api/Adapter/CommentAdapter.php:572
-#: src/Controller/AbstractCommentController.php:140
+#: src/Api/Adapter/CommentAdapter.php:579
+#: src/Controller/AbstractCommentController.php:145
 msgid "Cannot reply to a comment that is not yet approved."
 msgstr ""
 
@@ -1024,156 +1044,156 @@ msgstr ""
 msgid "[Comment]: {msg}"
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:39
+#: src/Controller/AbstractCommentController.php:44
 msgid "The url to add comment was accessed without post data."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:42
-#: src/Controller/AbstractCommentController.php:50
-#: src/Controller/AbstractCommentController.php:66
-#: src/Controller/AbstractCommentController.php:91
-#: src/Controller/AbstractCommentController.php:106
-#: src/Controller/AbstractCommentController.php:113
-#: src/Controller/AbstractCommentController.php:191
-#: src/Controller/AbstractCommentController.php:334
-#: src/Controller/AbstractCommentController.php:361
-#: src/Controller/AbstractCommentController.php:447
-#: src/Controller/AbstractCommentController.php:454
-#: src/Controller/AbstractCommentController.php:562
-#: src/Controller/AbstractCommentController.php:600
-#: src/Controller/AbstractCommentController.php:610
-#: src/Controller/AbstractCommentController.php:627
-#: src/Controller/AbstractCommentController.php:678
+#: src/Controller/AbstractCommentController.php:47
+#: src/Controller/AbstractCommentController.php:55
+#: src/Controller/AbstractCommentController.php:71
+#: src/Controller/AbstractCommentController.php:96
+#: src/Controller/AbstractCommentController.php:111
+#: src/Controller/AbstractCommentController.php:118
+#: src/Controller/AbstractCommentController.php:196
+#: src/Controller/AbstractCommentController.php:339
+#: src/Controller/AbstractCommentController.php:366
+#: src/Controller/AbstractCommentController.php:452
+#: src/Controller/AbstractCommentController.php:459
+#: src/Controller/AbstractCommentController.php:567
+#: src/Controller/AbstractCommentController.php:605
+#: src/Controller/AbstractCommentController.php:615
+#: src/Controller/AbstractCommentController.php:632
+#: src/Controller/AbstractCommentController.php:683
 msgid "Unauthorized access."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:59
+#: src/Controller/AbstractCommentController.php:64
 msgid "Are you really a robot?"
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:79
+#: src/Controller/AbstractCommentController.php:84
 msgid "Unauthorized access : no user agent."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:88
+#: src/Controller/AbstractCommentController.php:93
 msgid "The url to add comment was accessed without managed resource."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:103
+#: src/Controller/AbstractCommentController.php:108
 msgid "The url to add comment was accessed without resource id."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:110
+#: src/Controller/AbstractCommentController.php:115
 msgid "The url to add comment was accessed without resource."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:129
-#: src/Controller/AbstractCommentController.php:133
+#: src/Controller/AbstractCommentController.php:134
+#: src/Controller/AbstractCommentController.php:138
 msgid "The parent comment does not exist."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:170
+#: src/Controller/AbstractCommentController.php:175
 msgid "Email is required when using an alias."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:198
+#: src/Controller/AbstractCommentController.php:203
 #: config/module.config.php:262
 msgid "You should accept the legal agreement."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:217
+#: src/Controller/AbstractCommentController.php:222
 msgid "The comment cannot be empty."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:294
+#: src/Controller/AbstractCommentController.php:299
 msgid "Your comment is online."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:296
+#: src/Controller/AbstractCommentController.php:301
 msgid "Your comment is awaiting moderation"
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:342
-#: src/Controller/AbstractCommentController.php:464
+#: src/Controller/AbstractCommentController.php:347
+#: src/Controller/AbstractCommentController.php:469
 msgid "Unauthorized access or not found."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:351
+#: src/Controller/AbstractCommentController.php:356
 msgid "The user has no right to edit this resource."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:358
+#: src/Controller/AbstractCommentController.php:363
 msgid "The url to edit comment was accessed without post data."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:368
+#: src/Controller/AbstractCommentController.php:373
 msgid "No text submitted."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:374
+#: src/Controller/AbstractCommentController.php:379
 msgid "Text submitted is the same than the existing one."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:404
-#: src/Controller/AbstractCommentController.php:489
-#: src/Controller/AbstractCommentController.php:500
+#: src/Controller/AbstractCommentController.php:409
+#: src/Controller/AbstractCommentController.php:494
+#: src/Controller/AbstractCommentController.php:505
 msgid "An error occurred."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:473
+#: src/Controller/AbstractCommentController.php:478
 msgid "The user has no right to delete this resource."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:535
+#: src/Controller/AbstractCommentController.php:540
 msgid "The comment id cannot be identified."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:538
-#: src/Controller/AbstractCommentController.php:554
+#: src/Controller/AbstractCommentController.php:543
+#: src/Controller/AbstractCommentController.php:559
 msgid "Comment not found."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:550
+#: src/Controller/AbstractCommentController.php:555
 msgid "The comment #{comment_id} cannot be identified."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:558
+#: src/Controller/AbstractCommentController.php:563
 msgid "The comment #{comment_id} cannot be accessed."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:623
+#: src/Controller/AbstractCommentController.php:628
 msgid "Resource not found."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:634
+#: src/Controller/AbstractCommentController.php:639
 msgid "Action {action} not allowed."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:685
+#: src/Controller/AbstractCommentController.php:690
 msgid "Missing resource."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:704
+#: src/Controller/AbstractCommentController.php:709
 msgid "No subscription found for this resource."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:759
+#: src/Controller/AbstractCommentController.php:785
 msgid "A comment was detected as spam ({reasons})."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:774
+#: src/Controller/AbstractCommentController.php:800
 msgid "Akismet is not available: install it."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:881
+#: src/Controller/AbstractCommentController.php:907
 msgid "Rate limit exceeded for IP {ip}: {count} comments in {period} minutes."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:885
+#: src/Controller/AbstractCommentController.php:911
 msgid "Too many comments. Please wait before posting again."
 msgstr ""
 
-#: src/Controller/AbstractCommentController.php:933
+#: src/Controller/AbstractCommentController.php:959
 msgid "This comment has already been posted."
 msgstr ""
 
