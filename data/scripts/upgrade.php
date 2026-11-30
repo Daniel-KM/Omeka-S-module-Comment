@@ -360,4 +360,20 @@ if (version_compare($oldVersion, '3.4.20', '<')) {
         );
         $messenger->addError($message);
     }
+
+    // Since version 3.4.19, the proof of work was never sent, so the anonymous
+    // comments were marked as spam.
+    if (version_compare($oldVersion, '3.4.19', '>=')) {
+        $ids = $connection->executeQuery(
+            'SELECT `id` FROM `comment` WHERE `owner_id` IS NULL AND `spam` = 1 AND `created` >= ? ORDER BY `id`',
+            ['2026-10-05']
+        )->fetchFirstColumn();
+        if ($ids) {
+            $message = new PsrMessage(
+                'Since version 3.4.19, the anonymous comments were wrongly marked as spam. Check the comments marked as spam since then and approve the valid ones ({count}): {ids}.', // @translate
+                ['count' => count($ids), 'ids' => implode(',', $ids)]
+            );
+            $messenger->addWarning($message);
+        }
+    }
 }
