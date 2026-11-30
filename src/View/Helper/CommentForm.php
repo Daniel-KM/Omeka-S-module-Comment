@@ -34,35 +34,13 @@ class CommentForm extends AbstractHelper
         $fallbackSetting = $plugins->get('fallbackSetting');
 
         $user = $view->identity();
-        $path = $options['path'] ?? $view->serverUrl(true);
+        $path = $view->serverUrl(true);
         $siteSlug = $view->params()->fromRoute('site-slug');
 
-        // For an anonymous visitor, the form is loaded on demand, because it
-        // stores a csrf token and the anti-spam data in the session: so a
-        // session is created only for the visitors who want to comment.
-        if (empty($user) && $siteSlug && ($options['lazy'] ?? true)) {
-            return $view->partial('common/comment-form-lazy', [
-                'resource' => $resource,
-                'url' => $view->url('site/comment', ['site-slug' => $siteSlug, 'action' => 'form'], ['query' => [
-                    'resource_id' => $resource->id(),
-                    'path' => $path,
-                ]]),
-            ]);
-        }
-
-        // Stamp the session when the form is rendered for an anonymous visitor:
-        // the load time (too fast) and the proof-of-work salt are checked on
-        // submit. Logged-in users are trusted and skip the spam check.
-        $powSalt = '';
-        if (empty($user)) {
-            $session = new \Laminas\Session\Container('Comment');
-            $session->form_loaded_at = time();
-            if (!$plugins->get('setting')->__invoke('comment_pow_skip')) {
-                $powSalt = bin2hex(random_bytes(16));
-                $session->pow_salt = $powSalt;
-                $session->pow_issued_at = time();
-            }
-        }
+        // The tokens are stored in the session, so they are fetched on use.
+        $tokenUrl = empty($user) && $siteSlug
+            ? $view->url('site/comment', ['site-slug' => $siteSlug, 'action' => 'token'], ['query' => ['resource_id' => $resource->id()]])
+            : null;
 
         // The options are passed on creation, so the form is initialized once,
         // with the csrf element named with the resource id.
@@ -72,8 +50,17 @@ class CommentForm extends AbstractHelper
             'resource_id' => $resource->id(),
             'user' => $user,
             'path' => $path,
-            'pow_salt' => $powSalt,
+            'token_url' => $tokenUrl,
         ]);
+
+        // The script submits the form and fetches the tokens.
+        $assetUrl = $plugins->get('assetUrl');
+        $view->headLink()
+            ->appendStylesheet($assetUrl('css/common-dialog.css', 'Common'))
+            ->appendStylesheet($assetUrl('css/comment.css', 'Comment'));
+        $view->headScript()
+            ->appendFile($assetUrl('js/common-dialog.js', 'Common'), 'text/javascript', ['defer' => 'defer'])
+            ->appendFile($assetUrl('js/comment.js', 'Comment'), 'text/javascript', ['defer' => 'defer']);
 
         $label = $options['label'] ?? (string) $fallbackSetting('comment_label', ['site', 'global']);
         $structure = $options['structure'] ?? (string) $fallbackSetting('comment_structure', ['site', 'global'], 'flat');
@@ -97,7 +84,6 @@ class CommentForm extends AbstractHelper
             'parentId' => null,
             'template'  => $template,
         ] + $options;
-        unset($args['lazy']);
 
         return $view->partial($template, $args);
     }

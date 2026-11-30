@@ -3,6 +3,7 @@
 namespace Comment\Controller\Site;
 
 use Comment\Controller\AbstractCommentController;
+use Comment\Form\CommentForm;
 use Laminas\View\Model\ViewModel;
 
 class CommentController extends AbstractCommentController
@@ -15,39 +16,38 @@ class CommentController extends AbstractCommentController
     }
 
     /**
-     * Render the comment form for an anonymous visitor, loaded on demand.
-     *
-     * The form stores a csrf token and the anti-spam data in the session, so
-     * it is not rendered with the resource page.
+     * Issue the session tokens of the form of an anonymous visitor on use.
      */
-    public function formAction()
+    public function tokenAction()
     {
         $response = $this->getResponse();
         $response->getHeaders()
-            ->addHeaderLine('Content-Type', 'text/html; charset=utf-8')
+            ->addHeaderLine('Content-Type', 'application/json')
             ->addHeaderLine('Cache-Control', 'no-store')
             ->addHeaderLine('X-Robots-Tag', 'noindex, nofollow');
 
         try {
             $resource = $this->api()->read('resources', (int) $this->params()->fromQuery('resource_id'))->getContent();
         } catch (\Throwable $e) {
-            return $response;
+            return $response->setStatusCode(404)->setContent('{}');
         }
 
-        // The path is the url of the page of the resource, used to come back.
-        $path = (string) $this->params()->fromQuery('path');
-        $uri = $this->getRequest()->getUri();
-        $base = $uri->getScheme() . '://' . $uri->getHost() . ($uri->getPort() ? ':' . $uri->getPort() : '') . '/';
-        if (strpos($path, $base) !== 0) {
-            $path = null;
+        $csrf = (new \Laminas\Form\Factory())->create(CommentForm::csrfElementSpec($resource->id()));
+
+        // Checked on submit by the spam checker.
+        $session = new \Laminas\Session\Container('Comment');
+        $session->form_loaded_at = time();
+        $powSalt = '';
+        if (!$this->settings()->get('comment_pow_skip')) {
+            $powSalt = bin2hex(random_bytes(16));
+            $session->pow_salt = $powSalt;
+            $session->pow_issued_at = time();
         }
 
-        $viewHelpers = $this->getEvent()->getApplication()->getServiceManager()->get('ViewHelperManager');
-        $response->setContent($viewHelpers->get('commentForm')($resource, [
-            'lazy' => false,
-            'path' => $path,
+        return $response->setContent(json_encode([
+            'csrf' => $csrf->getValue(),
+            'pow_salt' => $powSalt,
         ]));
-        return $response;
     }
 
     public function browseAction()

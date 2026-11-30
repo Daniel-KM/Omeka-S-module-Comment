@@ -19,6 +19,16 @@ var Comment = {
             return;
         }
 
+        // The tokens of an anonymous visitor are fetched first.
+        if (form.attr('data-token-url') && !form.data('tokens-ready')) {
+            Comment.prepareTokens(form).then(function() {
+                if (form.data('tokens-ready')) {
+                    Comment.validate(form);
+                }
+            });
+            return;
+        }
+
         var isAnonymous = $('#comment-main-container').data('is-anonymous');
 
         if (isAnonymous) {
@@ -73,60 +83,38 @@ var Comment = {
     },
 
     handleReply: function(event) {
-        if ($('#comment-form').length) {
-            Comment.moveForm(event);
-            return;
-        }
-        Comment.loadForm().then(function() {
-            Comment.moveForm(event);
-        });
+        Comment.moveForm(event);
     },
 
     /**
-     * Load the form of an anonymous visitor, that is not rendered with the
-     * page, so no session is created for the visitors who only read it.
+     * Fetch the session tokens of an anonymous visitor and solve the pow.
      */
-    loadForm: function() {
-        const lazy = $('.comment-form-lazy').first();
-        if (!lazy.length) {
-            return Promise.resolve();
+    prepareTokens: function(form) {
+        if (form.data('tokens-promise')) {
+            return form.data('tokens-promise');
         }
-        lazy.find('.comment-form-load').prop('disabled', true);
-        return fetch(lazy.data('url'), {
+        const promise = fetch(form.attr('data-token-url'), {
             credentials: 'same-origin',
             headers: {'X-Requested-With': 'XMLHttpRequest'},
         })
             .then(function(response) {
-                return response.ok ? response.text() : '';
+                return response.ok ? response.json() : Promise.reject();
             })
-            .then(function(html) {
-                if (html.trim() === '') {
-                    lazy.find('.comment-form-load').prop('disabled', false);
-                    return;
-                }
-                const form = $(html);
-                lazy.replaceWith(form);
-                Comment.bindForm(form, true);
+            .then(function(tokens) {
+                form.find('input[name="csrf_' + form.attr('data-resource-id') + '"]').val(tokens.csrf);
+                return tokens.pow_salt && window.CommentPow
+                    ? window.CommentPow.solveForm(form[0], tokens.pow_salt)
+                    : null;
+            })
+            .then(function() {
+                form.data('tokens-ready', true);
+            })
+            .catch(function() {
+                // Allow a new attempt.
+                form.removeData('tokens-promise');
             });
-    },
-
-    bindForm: function(root, withPow) {
-        const scope = $(root);
-        scope.find('.comment-form button').on('click', function(e) {
-            e.preventDefault();
-            Comment.validate($(this).closest('form'));
-        });
-        scope.find('.comment-form').on('submit', function(e) {
-            e.preventDefault();
-            Comment.validate($(this));
-        });
-        Comment.initIdentityMode();
-        // On page load, the proof-of-work is started by its own script.
-        if (withPow && window.CommentPow) {
-            scope.find('form[data-pow-salt]').each(function() {
-                window.CommentPow.setupForm(this);
-            });
-        }
+        form.data('tokens-promise', promise);
+        return promise;
     },
 
     finalizeMove: function() {
@@ -349,13 +337,21 @@ var Comment = {
         $('.comment-unflag').click(Comment.unflag);
         $('.comment-subscribe:not(.comment-login').click(Comment.subscribeResource);
 
-        // Initialize the form and the identity mode toggle (account, alias,
-        // anonymous).
-        Comment.bindForm(document, false);
+        // Initialize identity mode toggle (account/alias/anonymous).
+        Comment.initIdentityMode();
 
-        $(document).on('click', '.comment-form-load', function(e) {
+        $('.comment-form button').on('click', function(e) {
             e.preventDefault();
-            Comment.loadForm();
+            Comment.validate($(this).closest('form'));
+        });
+
+        $('.comment-form').submit(function(e) {
+            e.preventDefault();
+            Comment.validate($(this));
+        });
+
+        $(document).on('focusin', '.comment-form[data-token-url]', function() {
+            Comment.prepareTokens($(this));
         });
 
         document.addEventListener('o:jsend-success', function(event) {
@@ -368,10 +364,10 @@ var Comment = {
 /**
  * Self-hosted proof-of-work for the comment form.
  *
- * The server embeds a random salt and a difficulty on every form tagged with
- * data-pow-salt. The browser must find a decimal nonce such that sha256(salt +
- * ':' + nonce) starts with N leading hex zeros. The nonce is written to the
- * hidden pow_nonce input and validated server-side.
+ * The server issues a random salt with the tokens and sets the difficulty on
+ * the form. The browser must find a decimal nonce such that sha256(salt + ':' +
+ * nonce) starts with N leading hex zeros. The nonce is written to the hidden
+ * pow_nonce input and validated server-side.
  *
  * Runs via crypto.subtle (requires HTTPS or localhost).
  */
@@ -401,41 +397,27 @@ var Comment = {
         return null;
     }
 
-    function setupForm(form) {
-        const salt = form.getAttribute('data-pow-salt');
+    // The input is added when the template does not render it.
+    function solveForm(form, salt) {
+        if (!window.crypto || !window.crypto.subtle) {
+            return Promise.resolve();
+        }
         const diff = parseInt(form.getAttribute('data-pow-difficulty') || '4', 10);
-        const input = form.querySelector('input[name="pow_nonce"]');
-        if (!salt || !input) return;
-        const submits = form.querySelectorAll('[type="submit"]');
-        for (const b of submits) { b.disabled = true; }
-        solve(salt, diff).then(function (nonce) {
+        let input = form.querySelector('input[name="pow_nonce"]');
+        if (!input) {
+            input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'pow_nonce';
+            form.appendChild(input);
+        }
+        return solve(salt, diff).then(function (nonce) {
             if (nonce !== null) {
                 input.value = String(nonce);
             }
-            for (const b of submits) { b.disabled = false; }
-        }).catch(function () {
-            for (const b of submits) { b.disabled = false; }
         });
     }
 
-    function init() {
-        if (!window.crypto || !window.crypto.subtle) return;
-        const forms = document.querySelectorAll('form[data-pow-salt]');
-        forms.forEach(setupForm);
-    }
-
-    // Used for the forms loaded on demand.
     window.CommentPow = {
-        setupForm: function (form) {
-            if (window.crypto && window.crypto.subtle) {
-                setupForm(form);
-            }
-        },
+        solveForm: solveForm,
     };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
 })();

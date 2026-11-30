@@ -39,7 +39,7 @@ class CommentForm extends Form
         'resource_id' => null,
         'user' => null,
         'path' => null,
-        'pow_salt' => null,
+        'token_url' => null,
     ];
 
     public function init(): void
@@ -299,25 +299,23 @@ class CommentForm extends Form
                         ]],
                     ],
                 ]);
-
-                // Proof-of-work: the browser must solve a sha-256 hashcash
-                // challenge (data attributes read by comment.js) and write the
-                // nonce here. Checked server-side by the spam checker.
-                $powSalt = (string) $this->getOption('pow_salt', '');
-                if ($powSalt !== '') {
-                    $this
-                        ->setAttribute('data-pow-salt', $powSalt)
-                        ->setAttribute('data-pow-difficulty', '4')
-                        ->add([
-                            'type' => Element\Hidden::class,
-                            'name' => 'pow_nonce',
-                            'attributes' => [
-                                'id' => 'comment-pow-nonce',
-                                'value' => '',
-                            ],
-                        ]);
-                }
             }
+        }
+
+        // The tokens are stored in the session, so they are fetched on use.
+        $tokenUrl = (string) $this->getOption('token_url');
+        if ($tokenUrl !== '') {
+            $this
+                ->setAttribute('data-token-url', $tokenUrl)
+                ->setAttribute('data-pow-difficulty', '4')
+                ->add([
+                    'type' => Element\Hidden::class,
+                    'name' => 'pow_nonce',
+                    'attributes' => [
+                        'id' => 'comment-pow-nonce',
+                        'value' => '',
+                    ],
+                ]);
         }
 
         $this
@@ -345,7 +343,7 @@ class CommentForm extends Form
                     'required' => true,
                 ],
             ])
-            ->add(self::csrfElementSpec((int) $resourceId))
+            ->add(self::csrfElementSpec((int) $resourceId, $tokenUrl !== ''))
             ->add([
                 'type' => Element\Button::class,
                 'name' => 'submit',
@@ -386,19 +384,28 @@ class CommentForm extends Form
     }
 
     /**
-     * Get the csrf element of a resource.
+     * Get the csrf element of a resource, or its placeholder when deferred.
      */
-    public static function csrfElementSpec(int $resourceId): array
+    public static function csrfElementSpec(int $resourceId, bool $deferred = false): array
     {
-        return [
-            'type' => Element\Csrf::class,
-            'name' => sprintf('csrf_%s', $resourceId),
-            'options' => [
-                'csrf_options' => [
-                    'timeout' => 3600,
+        $name = sprintf('csrf_%s', $resourceId);
+        return $deferred
+            ? [
+                'type' => Element\Hidden::class,
+                'name' => $name,
+                'attributes' => [
+                    'value' => '',
                 ],
-            ],
-        ];
+            ]
+            : [
+                'type' => Element\Csrf::class,
+                'name' => $name,
+                'options' => [
+                    'csrf_options' => [
+                        'timeout' => 3600,
+                    ],
+                ],
+            ];
     }
 
     public function setFormElementManager(FormElementManager $formElementManager): self
