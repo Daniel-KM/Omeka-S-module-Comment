@@ -15,11 +15,10 @@
         line-height: 1em;
         /* max-width: 500px; */
         padding-top: 1em;
-    }
-
-    #comment-form #submit {
-        clear: both;
-        display: block;
+        & #submit {
+            clear: both;
+            display: block;
+        }
     }
 
     .comment-field {
@@ -30,24 +29,26 @@
         margin: 1em 0;
     }
 
-    .comment-field label, .comment-field input {
-        display: inline-block !important;
-        vertical-align: middle;
-    }
+    .comment-field {
+        & label,
+        & input {
+            display: inline-block !important;
+            vertical-align: middle;
+        }
 
-    .comment-field label {
-        width: 40%;
-        font-weight: bold;
-        margin: 0;
-    }
+        & label {
+            width: 40%;
+            font-weight: bold;
+            margin: 0;
+            &[for="captcha"] {
+                width: 100%;
+            }
+        }
 
-    .comment-field label[for="captcha"] {
-        width: 100%;
-    }
-
-    .comment-field input[type="text"] {
-        width: 58%;
-        margin: 0;
+        & input[type="text"] {
+            width: 58%;
+            margin: 0;
+        }
     }
 
     #comments-container .comment-children {
@@ -62,48 +63,46 @@
         min-height: 80px;
         /*width: 60%; */
         /* min-width: 400px; */
-    }
+        & .comment-author {
+            float: left;
+            margin: 0 6px;
+            width: 30%;
+            min-width: 140px;
+        }
 
-    .comment .comment-author {
-        float: left;
-        margin: 0 6px;
-        width: 30%;
-        min-width: 140px;
-    }
+        & .comment-date {
+            opacity: 0.5;
+        }
 
-    .comment .comment-date {
-        opacity: 0.5;
-    }
+        & .comment-edit,
+        & .comment-flag,
+        & .comment-unflag {
+            cursor: pointer;
+            float: left;
+            padding-left: 6px;
+        }
 
-    .comment .comment-edit,
-    .comment .comment-flag,
-    .comment .comment-unflag {
-        cursor: pointer;
-        float: left;
-        padding-left: 6px;
-    }
+        & .comment-spam,
+        & .comment-flagged {
+            background-color: #F09999;
+        }
 
-    .comment .comment-spam,
-    .comment .comment-flagged {
-        background-color: #F09999;
-    }
+        & .comment-body p {
+            font-size: 1em;
+        }
 
-    .comment .comment-body p {
-        font-size: 1em;
-    }
+        & .comment-reply {
+            cursor: pointer;
+            float: right;
+        }
 
-    .comment .comment-reply {
-        cursor: pointer;
-        float: right;
-    }
+        & .comment-author-name {
+            margin: 0;
+        }
 
-    .comment .comment-author-name {
-        margin: 0;
-    }
-
-
-    .comment input.hidden {
-        display:none;
+        & input.hidden {
+            display:none;
+        }
     }
 
     /* Subscribe to a resource for comments */
@@ -111,20 +110,20 @@
     /* Note: regular font awesome icons are no more free. */
     button.comment-subscribe {
         background-color: initial;
-    }
-    button.comment-subscribe:hover {
-        background-color: #dedede;
-    }
-    button.comment-subscribe.subscribed {
-        color: black;
-    }
-    button.comment-subscribe.unsubscribed {
-        color: gray;
-    }
-    button.comment-subscribe span.fa-sync.fa-spin {
-        /* Like fa-bookmark */
-        height: 20px;
-        width: 15px;
+        &:hover {
+            background-color: #dedede;
+        }
+        &.subscribed {
+            color: black;
+        }
+        &.unsubscribed {
+            color: gray;
+        }
+        & span.fa-sync.fa-spin {
+            /* Like fa-bookmark */
+            height: 20px;
+            width: 15px;
+        }
     }
     .comment-subscription-icon {
         width: 30px;
@@ -142,26 +141,27 @@
     span.comment-subscription-icon.fa-sync.fa-spin {
         height: 20px;
         width: 20px;
-    }
-    span.comment-subscription-icon.fa-sync.fa-spin::before {
-        height: 20px;
-        width: 20px;
-        display: flex;
-        position: fixed;
-        top: -5px;
-        left: -5px;
+        &::before {
+            height: 20px;
+            width: 20px;
+            display: flex;
+            position: fixed;
+            top: -5px;
+            left: -5px;
+        }
     }
 }
 
 /* Guest browse controls. */
 
-.browse-controls .per-pages-and-sort {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.browse-controls .per-pages-and-sort .browse-total {
-    font-weight: 700;
-    margin-right: 16px;
+.browse-controls {
+    & .per-pages-and-sort {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        & .browse-total {
+            font-weight: 700;
+            margin-right: 16px;
+        }
+    }
 }
