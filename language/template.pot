@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,36 +33,36 @@ msgid ""
 "the license %3$sCC BY-SA%2$s."
 msgstr ""
 
-#: Module.php:912 Module.php:931
+#: Module.php:915 Module.php:934
 msgid "Has comments"
 msgstr ""
 
-#: Module.php:913 Module.php:932 Module.php:945
+#: Module.php:916 Module.php:935 Module.php:948
 msgid "true"
 msgstr ""
 
-#: Module.php:937
+#: Module.php:940
 msgid "Approved"
 msgstr ""
 
-#: Module.php:938
+#: Module.php:941
 msgid "Flagged"
 msgstr ""
 
-#: Module.php:939
+#: Module.php:942
 msgid "Is spam"
 msgstr ""
 
-#: Module.php:944
+#: Module.php:947
 msgid "false"
 msgstr ""
 
-#: Module.php:1042 view/guest/site/guest/comment-browse.phtml:59
+#: Module.php:1045 view/guest/site/guest/comment-browse.phtml:59
 #: view/guest/site/guest/widget/comment-browse.phtml:16
 msgid "My comments"
 msgstr ""
 
-#: Module.php:1046
+#: Module.php:1049
 msgid "Subscription"
 msgstr ""
 

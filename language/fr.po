@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:00+0000\n"
-"PO-Revision-Date: 2026-11-30 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
+"PO-Revision-Date: 2026-12-07 00:00+0000\n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: French <kde-i18n-doc@kde.org>\n"
 "Language: fr\n"
@@ -24,39 +24,43 @@ msgstr "Pré-requis absent. Impossible de mettre à jour."
 
 #: Module.php:115
 #, php-format
-msgid "I agree with %1$sterms of use%2$s and I accept to free my contribution under the license %3$sCC BY-SA%2$s."
-msgstr "J’accepte les %1$sconditions d’utilisation %2$s et j’accepte de libérer ma contribution sous licence %3$sCC BY-SA%2$s."
+msgid ""
+"I agree with %1$sterms of use%2$s and I accept to free my contribution under "
+"the license %3$sCC BY-SA%2$s."
+msgstr ""
+"J’accepte les %1$sconditions d’utilisation %2$s et j’accepte de libérer ma "
+"contribution sous licence %3$sCC BY-SA%2$s."
 
-#: Module.php:912 Module.php:931
+#: Module.php:915 Module.php:934
 msgid "Has comments"
 msgstr "A des commentaires"
 
-#: Module.php:913 Module.php:932 Module.php:945
+#: Module.php:916 Module.php:935 Module.php:948
 msgid "true"
 msgstr "vrai"
 
-#: Module.php:937
+#: Module.php:940
 msgid "Approved"
 msgstr "Approuvé"
 
-#: Module.php:938
+#: Module.php:941
 msgid "Flagged"
 msgstr "Marqué"
 
-#: Module.php:939
+#: Module.php:942
 msgid "Is spam"
 msgstr "Est un spam"
 
-#: Module.php:944
+#: Module.php:947
 msgid "false"
 msgstr "faux"
 
-#: Module.php:1042 view/guest/site/guest/comment-browse.phtml:59
+#: Module.php:1045 view/guest/site/guest/comment-browse.phtml:59
 #: view/guest/site/guest/widget/comment-browse.phtml:16
 msgid "My comments"
 msgstr "Mes commentaires"
 
-#: Module.php:1046
+#: Module.php:1049
 msgid "Subscription"
 msgstr "Abonnement"
 
@@ -65,12 +69,18 @@ msgid "There is issue in your comment."
 msgstr "Il y a un problème dans votre commentaire."
 
 #: src/Controller/AbstractCommentController.php:322
-msgid "Comment was added to the resource. It will be displayed definitely when approved."
-msgstr "Le commentaire a été ajouté à la ressource. Il sera ajouté définitivement lorsqu’il sera approuvé."
+msgid ""
+"Comment was added to the resource. It will be displayed definitely when "
+"approved."
+msgstr ""
+"Le commentaire a été ajouté à la ressource. Il sera ajouté définitivement "
+"lorsqu’il sera approuvé."
 
 #: src/Controller/AbstractCommentController.php:435
 msgid "Comment was updated. It will be displayed definitely when approved."
-msgstr "Le commentaire a été modifié. Il sera ajouté définitivement lorsqu’il sera approuvé."
+msgstr ""
+"Le commentaire a été modifié. Il sera ajouté définitivement lorsqu’il sera "
+"approuvé."
 
 #: src/Controller/AbstractCommentController.php:514
 msgid "Comment successfully deleted."
@@ -98,7 +108,8 @@ msgstr "Sujet trop long."
 
 #: src/Controller/Admin/CommentController.php:126
 msgid "Sorry, the message cannot be sent. Contact the administrator."
-msgstr "Désolé, le message ne peut pas être envoyé. Contactez l’administrateur."
+msgstr ""
+"Désolé, le message ne peut pas être envoyé. Contactez l’administrateur."
 
 #: src/Controller/Admin/CommentController.php:413
 msgid "An internal error occurred."
@@ -216,7 +227,9 @@ msgstr "Supprimer le commentaire"
 
 #: view/comment/admin/comment/delete-confirm.phtml:17
 msgid "This comment is already soft-deleted. It will be permanently removed."
-msgstr "Ce commentaire est déjà marqué supprimé. Il sera définitivement supprimé de la base."
+msgstr ""
+"Ce commentaire est déjà marqué supprimé. Il sera définitivement supprimé de "
+"la base."
 
 #: view/comment/admin/comment/delete-confirm.phtml:19
 msgid "Are you sure you would like to delete this comment?"
@@ -307,7 +320,9 @@ msgstr "Se connecter pour s’abonner aux commentaires"
 
 #: view/common/comments.phtml:44
 msgid "No comment yet! Log in and be the first to add one!"
-msgstr "Pas encore de commentaire ! Connectez-vous et soyez le premier à en ajouter un !"
+msgstr ""
+"Pas encore de commentaire ! Connectez-vous et soyez le premier à en ajouter "
+"un !"
 
 #: view/common/resource-page-block-layout/comment-new-comment-notification.phtml:18
 #: view/guest/site/guest/comment-subscription.phtml:126
@@ -363,16 +378,28 @@ msgid "My subscriptions"
 msgstr "Mes abonnements"
 
 #: data/scripts/upgrade.php:128
-msgid "The templates and view helpers were renamed. You should check your theme. Matching templates: {json}"
-msgstr "Les gabarits et les assistants de vues ont été renommés. Vous devez vérifier votre thème. Gabarits correspondants : {json}"
+msgid ""
+"The templates and view helpers were renamed. You should check your theme. "
+"Matching templates: {json}"
+msgstr ""
+"Les gabarits et les assistants de vues ont été renommés. Vous devez vérifier "
+"votre thème. Gabarits correspondants : {json}"
 
 #: data/scripts/upgrade.php:171
-msgid "Resource blocks were added to display the comments and the comment form via the theme config."
-msgstr "Des blocs de ressources ont été ajoutés pour afficher les commentaires et le formulaire via la config du thème."
+msgid ""
+"Resource blocks were added to display the comments and the comment form via "
+"the theme config."
+msgstr ""
+"Des blocs de ressources ont été ajoutés pour afficher les commentaires et le "
+"formulaire via la config du thème."
 
 #: data/scripts/upgrade.php:176
-msgid "A resource block allows to subscribe to a resource to be notified when a comment is added."
-msgstr "Un bloc de ressource permet de s’abonner à une ressource pour être informé lors de l’ajout d’un commentaire."
+msgid ""
+"A resource block allows to subscribe to a resource to be notified when a "
+"comment is added."
+msgstr ""
+"Un bloc de ressource permet de s’abonner à une ressource pour être informé "
+"lors de l’ajout d’un commentaire."
 
 #: data/scripts/upgrade.php:181
 msgid "An option allows to skip display of gravatar."
@@ -380,31 +407,59 @@ msgstr "Une option permet de ne pas afficher gravatar."
 
 #: data/scripts/upgrade.php:186
 msgid "It is now possible to edit for the user or an admin to edit a comment."
-msgstr "Il est désormais possible aux utilisateurs et aux admins de modifier les commentaires."
+msgstr ""
+"Il est désormais possible aux utilisateurs et aux admins de modifier les "
+"commentaires."
 
 #: data/scripts/upgrade.php:215
-msgid "Comment history is now tracked. Edits, flags, and moderation actions are recorded. The \"edited\" column has been removed."
-msgstr "L’historique de chaque commentaire est désormais suivi. Les actions de modification, signalement et modération sont enregistrées. La colonne \"edited\" a été supprimée."
+msgid ""
+"Comment history is now tracked. Edits, flags, and moderation actions are "
+"recorded. The \"edited\" column has been removed."
+msgstr ""
+"L’historique de chaque commentaire est désormais suivi. Les actions de "
+"modification, signalement et modération sont enregistrées. La colonne "
+"\"edited\" a été supprimée."
 
 #: data/scripts/upgrade.php:251
 msgid "A unique constraint has been added to prevent duplicate subscriptions."
 msgstr "Une contrainte a été ajoutée pour éviter les abonnements en doublon."
 
 #: data/scripts/upgrade.php:267
-msgid "Comments can now be soft-deleted. Deleted comments are hidden from the public but preserved for admin review."
-msgstr "Les commentaires peuvent maintenant être supprimés (masqués). Les commentaires supprimés sont cachés au public mais conservés pour la revue en admin."
+msgid ""
+"Comments can now be soft-deleted. Deleted comments are hidden from the "
+"public but preserved for admin review."
+msgstr ""
+"Les commentaires peuvent maintenant être supprimés (masqués). Les "
+"commentaires supprimés sont cachés au public mais conservés pour la revue en "
+"admin."
 
 #: data/scripts/upgrade.php:284
 msgid "New comment notifications are now available for subscribed users."
-msgstr "Les notifications de nouveaux commentaires sont désormais disponibles pour les utilisateurs abonnés."
+msgstr ""
+"Les notifications de nouveaux commentaires sont désormais disponibles pour "
+"les utilisateurs abonnés."
 
 #: data/scripts/upgrade.php:358
-msgid "The theme of these sites manages the resource page blocks, so the module is no more displayed via the events in the resource pages, but its blocks are not placed: {sites}. Add the blocks of the module in the resource pages of these sites, if needed."
-msgstr "Le thème de ces sites gère les blocs des pages de ressource, donc le module n’est plus affiché par les événements dans les pages de ressource, mais ses blocs ne sont pas placés : {sites}. Ajouter les blocs du module dans les pages de ressource de ces sites, si nécessaire."
+msgid ""
+"The theme of these sites manages the resource page blocks, so the module is "
+"no more displayed via the events in the resource pages, but its blocks are "
+"not placed: {sites}. Add the blocks of the module in the resource pages of "
+"these sites, if needed."
+msgstr ""
+"Le thème de ces sites gère les blocs des pages de ressource, donc le module "
+"n’est plus affiché par les événements dans les pages de ressource, mais ses "
+"blocs ne sont pas placés : {sites}. Ajouter les blocs du module dans les "
+"pages de ressource de ces sites, si nécessaire."
 
 #: data/scripts/upgrade.php:373
-msgid "Since version 3.4.19, the anonymous comments were wrongly marked as spam. Check the comments marked as spam since then and approve the valid ones ({count}): {ids}."
-msgstr "Depuis la version 3.4.19, les commentaires anonymes ont été classés à tort comme spam. Vérifiez les commentaires marqués comme spam depuis cette date et validez ceux qui sont corrects ({count}): {ids}."
+msgid ""
+"Since version 3.4.19, the anonymous comments were wrongly marked as spam. "
+"Check the comments marked as spam since then and approve the valid ones "
+"({count}): {ids}."
+msgstr ""
+"Depuis la version 3.4.19, les commentaires anonymes ont été classés à tort "
+"comme spam. Vérifiez les commentaires marqués comme spam depuis cette date "
+"et validez ceux qui sont corrects ({count}): {ids}."
 
 #: view/guest/site/guest/comment-subscription.phtml:78
 #, php-format
@@ -450,7 +505,8 @@ msgid ""
 msgstr ""
 "Bonjour,\n"
 "\n"
-"Un nouveau commentaire a été publié pour la ressource #{resource_id} ({resource_title}).\n"
+"Un nouveau commentaire a été publié pour la ressource #{resource_id} "
+"({resource_title}).\n"
 "\n"
 "Vous pouvez la consulter à {resource_url}#comments.\n"
 "\n"
@@ -468,7 +524,9 @@ msgstr "Aucune notification n'a été envoyée : {count} mails ont échoué."
 
 #: src/Job/SendNotifications.php:210
 msgid "Sent subscriber notifications for comment #{comment_id}."
-msgstr "Notifications envoyées aux utilisateurs abonnés pour le commentaire #{comment_id}."
+msgstr ""
+"Notifications envoyées aux utilisateurs abonnés pour le commentaire "
+"#{comment_id}."
 
 #: src/Job/SendNotifications.php:232 src/Form/SettingsFieldset.php:186
 #: config/module.config.php:302
@@ -487,7 +545,8 @@ msgid ""
 "Public page: {resource_url}\n"
 "Admin page: {admin_url}"
 msgstr ""
-"Un nouveau commentaire a été publié pour la ressource #{resource_id} ({resource_title}).\n"
+"Un nouveau commentaire a été publié pour la ressource #{resource_id} "
+"({resource_title}).\n"
 "\n"
 "Auteur : {comment_author} <{comment_email}>\n"
 "\n"
@@ -695,7 +754,9 @@ msgstr "Combien font %d plus %d ?"
 #: src/Form/CommentForm.php:264
 #, php-format
 msgid "To prove you are not a robot, answer this question: %s"
-msgstr "Pour prouver que vous n’êtes pas un robot, merci de répondre à la question : %s"
+msgstr ""
+"Pour prouver que vous n’êtes pas un robot, merci de répondre à la question : "
+"%s"
 
 #: src/Form/CommentForm.php:270
 msgid "You must answer the antispam question."
@@ -731,7 +792,8 @@ msgstr "Autoriser le public à voir les commentaires"
 
 #: src/Form/SettingsFieldset.php:49
 msgid "If unchecked, comments will be displayed only in admin pages."
-msgstr "Si décoché, les commentaires s’afficheront seulement dans les pages admin."
+msgstr ""
+"Si décoché, les commentaires s’afficheront seulement dans les pages admin."
 
 #: src/Form/SettingsFieldset.php:58
 msgid "Allow public to comment"
@@ -758,24 +820,38 @@ msgid "Notify public comments by email"
 msgstr "Notifier les commentaires publics par mail"
 
 #: src/Form/SettingsFieldset.php:89
-msgid "The list of emails to notify when a comment is posted or flagged, one by row."
-msgstr "La liste des mails à notifier lorsqu’un commentaire est posté ou signalé, un par ligne."
+msgid ""
+"The list of emails to notify when a comment is posted or flagged, one by row."
+msgstr ""
+"La liste des mails à notifier lorsqu’un commentaire est posté ou signalé, un "
+"par ligne."
 
 #: src/Form/SettingsFieldset.php:105
 msgid "Reply-to address of the notification emails"
 msgstr "Adresse de réponse des mails de notification"
 
 #: src/Form/SettingsFieldset.php:106
-msgid "Used as reply-to for subscriber notifications (moderator notifications reply to the commenter). If empty, the administrator email is used. The sender (from) remains the unique installation address."
-msgstr "Utilisé comme adresse répondre-à pour les notifications aux abonnés (les notifications des modérateurs sont envoyées à l’auteur du commentaire). Si vide, l’adresse mail de l’administrateur est utilisée. L’expéditeur (« De ») reste l’adresse unique de l’installation."
+msgid ""
+"Used as reply-to for subscriber notifications (moderator notifications reply "
+"to the commenter). If empty, the administrator email is used. The sender "
+"(from) remains the unique installation address."
+msgstr ""
+"Utilisé comme adresse répondre-à pour les notifications aux abonnés (les "
+"notifications des modérateurs sont envoyées à l’auteur du commentaire). Si "
+"vide, l’adresse mail de l’administrateur est utilisée. L’expéditeur (« De ») "
+"reste l’adresse unique de l’installation."
 
 #: src/Form/SettingsFieldset.php:118
 msgid "Default subject when answering a comment"
 msgstr "Objet par défaut lors de la réponse à un commentaire"
 
 #: src/Form/SettingsFieldset.php:119 src/Form/SettingsFieldset.php:132
-msgid "Placeholders: {name}, {email}, {comment}, {resource_title}, {resource_url}, {main_title}, {main_url}."
-msgstr "Jokers : {name}, {email}, {comment}, {resource_title}, {resource_url}, {main_title}, {main_url}."
+msgid ""
+"Placeholders: {name}, {email}, {comment}, {resource_title}, {resource_url}, "
+"{main_title}, {main_url}."
+msgstr ""
+"Jokers : {name}, {email}, {comment}, {resource_title}, {resource_url}, "
+"{main_title}, {main_url}."
 
 #: src/Form/SettingsFieldset.php:131
 msgid "Default message when answering a comment"
@@ -795,8 +871,12 @@ msgid "Subscriber notification: body"
 msgstr "Notification d’abonnement : corps"
 
 #: src/Form/SettingsFieldset.php:160
-msgid "Placeholders: {site_name}, {resource_id}, {resource_title}, {resource_url}, {comment_author}, {comment_body}"
-msgstr "Jokers : {site_name}, {resource_id}, {resource_title}, {resource_url}, {comment_author}, {comment_body}"
+msgid ""
+"Placeholders: {site_name}, {resource_id}, {resource_title}, {resource_url}, "
+"{comment_author}, {comment_body}"
+msgstr ""
+"Jokers : {site_name}, {resource_id}, {resource_title}, {resource_url}, "
+"{comment_author}, {comment_body}"
 
 #: src/Form/SettingsFieldset.php:182
 msgid "Moderator notification: subject"
@@ -807,8 +887,12 @@ msgid "Moderator notification: body"
 msgstr "Notification au modérateur : corps"
 
 #: src/Form/SettingsFieldset.php:195
-msgid "Placeholders: {site_name}, {resource_id}, {resource_title}, {resource_url}, {comment_author}, {comment_email}, {comment_body}"
-msgstr "Jokers : {site_name}, {resource_id}, {resource_title}, {resource_url}, {comment_author}, {comment_email}, {comment_body}"
+msgid ""
+"Placeholders: {site_name}, {resource_id}, {resource_title}, {resource_url}, "
+"{comment_author}, {comment_email}, {comment_body}"
+msgstr ""
+"Jokers : {site_name}, {resource_id}, {resource_title}, {resource_url}, "
+"{comment_author}, {comment_email}, {comment_body}"
 
 #: src/Form/SettingsFieldset.php:199 config/module.config.php:303
 msgid ""
@@ -821,7 +905,8 @@ msgid ""
 "\n"
 "Review at: {resource_url}"
 msgstr ""
-"Un nouveau commentaire a été publié pour la ressource #{resource_id} ({resource_title}).\n"
+"Un nouveau commentaire a été publié pour la ressource #{resource_id} "
+"({resource_title}).\n"
 "\n"
 "Auteur : {comment_author} <{comment_email}>\n"
 "\n"
@@ -839,28 +924,46 @@ msgid "Flagged comment notification: body"
 msgstr "Notification pour un commentaire signalé : corps"
 
 #: src/Form/SettingsFieldset.php:231
-msgid "Placeholders: {site_name}, {resource_id}, {resource_title}, {comment_author}, {comment_email}, {comment_body}, {admin_url}"
-msgstr "Jokers : {site_name}, {resource_id}, {resource_title}, {comment_author}, {comment_email}, {comment_body}, {admin_url}"
+msgid ""
+"Placeholders: {site_name}, {resource_id}, {resource_title}, "
+"{comment_author}, {comment_email}, {comment_body}, {admin_url}"
+msgstr ""
+"Jokers : {site_name}, {resource_id}, {resource_title}, {comment_author}, "
+"{comment_email}, {comment_body}, {admin_url}"
 
 #: src/Form/SettingsFieldset.php:254
 msgid "Allow non-admin users to edit or delete their own comment"
-msgstr "Autoriser les utilisateurs non-admin à modifier ou supprimer leurs propres commentaires"
+msgstr ""
+"Autoriser les utilisateurs non-admin à modifier ou supprimer leurs propres "
+"commentaires"
 
 #: src/Form/SettingsFieldset.php:263
 msgid "Allow users to comment with an alias"
 msgstr "Autoriser les utilisateurs à commenter avec un pseudo"
 
 #: src/Form/SettingsFieldset.php:264
-msgid "If checked, logged-in users can choose to comment with a custom name and email instead of their account information. The comment remains linked to their account."
-msgstr "Si coché, les utilisateurs authentifiés pourront choisir de commenter avec un nom personnalisé et un email au lieu des infos de leurs compte. Le commentaire reste lié à leur compte."
+msgid ""
+"If checked, logged-in users can choose to comment with a custom name and "
+"email instead of their account information. The comment remains linked to "
+"their account."
+msgstr ""
+"Si coché, les utilisateurs authentifiés pourront choisir de commenter avec "
+"un nom personnalisé et un email au lieu des infos de leurs compte. Le "
+"commentaire reste lié à leur compte."
 
 #: src/Form/SettingsFieldset.php:273
 msgid "Allow users to comment anonymously"
 msgstr "Autoriser le public à commenter anonymement"
 
 #: src/Form/SettingsFieldset.php:274
-msgid "If checked, logged-in users can choose to comment anonymously. Their name will be displayed as \"[Anonymous]\" but the comment remains linked to their account for moderation purposes."
-msgstr "Si coché, les utilisateurs authentifiés pourront choisir de commenter anonymement. Leur nom sera affiché comme \"[Anonyme]\" mais le commentaire restera lié à leur compte pour la modération."
+msgid ""
+"If checked, logged-in users can choose to comment anonymously. Their name "
+"will be displayed as \"[Anonymous]\" but the comment remains linked to their "
+"account for moderation purposes."
+msgstr ""
+"Si coché, les utilisateurs authentifiés pourront choisir de commenter "
+"anonymement. Leur nom sera affiché comme \"[Anonyme]\" mais le commentaire "
+"restera lié à leur compte pour la modération."
 
 #: src/Form/SettingsFieldset.php:283
 msgid "WordPress API key for Akismet if installed"
@@ -871,16 +974,29 @@ msgid "Simple antispam"
 msgstr "Simple antispam"
 
 #: src/Form/SettingsFieldset.php:294
-msgid "If checked, a simple antispam (an addition of two digits) will be added for anonymous people if ReCaptcha is not set."
-msgstr "Si coché, un antispam simple (l’addition de deux chiffres) sera ajouté pour les visiteurs anonymes, si ReCaptcha n’est pas paramétré."
+msgid ""
+"If checked, a simple antispam (an addition of two digits) will be added for "
+"anonymous people if ReCaptcha is not set."
+msgstr ""
+"Si coché, un antispam simple (l’addition de deux chiffres) sera ajouté pour "
+"les visiteurs anonymes, si ReCaptcha n’est pas paramétré."
 
 #: src/Form/SettingsFieldset.php:303
 msgid "Skip the client-side proof-of-work"
 msgstr "Ignorer la preuve de travail navigateur"
 
 #: src/Form/SettingsFieldset.php:304
-msgid "By default, an anonymous visitor's browser must compute a small SHA-256 hashcash challenge before the comment can be submitted. This blocks bots that do not run JavaScript. Invisible for real users (about one second). Check to disable."
-msgstr "Par défaut, le navigateur d’un visiteur anonyme doit calculer un petit défi « hashcash » SHA-256 avant que le commentaire puisse être envoyé. Cela permet de bloquer les robots qui n’exécutent pas JavaScript. Ce processus est invisible pour les vrais utilisateurs (environ une seconde). Cochez pour désactiver."
+msgid ""
+"By default, an anonymous visitor's browser must compute a small SHA-256 "
+"hashcash challenge before the comment can be submitted. This blocks bots "
+"that do not run JavaScript. Invisible for real users (about one second). "
+"Check to disable."
+msgstr ""
+"Par défaut, le navigateur d’un visiteur anonyme doit calculer un petit défi "
+"« hashcash » SHA-256 avant que le commentaire puisse être envoyé. Cela "
+"permet de bloquer les robots qui n’exécutent pas JavaScript. Ce processus "
+"est invisible pour les vrais utilisateurs (environ une seconde). Cochez pour "
+"désactiver."
 
 #: src/Form/SettingsFieldset.php:316
 msgid "Check mx records of the email domain"
@@ -891,8 +1007,12 @@ msgid "Rate limit: max comments"
 msgstr "Taux limite : max commentaires"
 
 #: src/Form/SettingsFieldset.php:330
-msgid "Maximum number of comments allowed per IP address within the time period. Set 0 or empty to disable."
-msgstr "Nombre maximum de commentaires autorisés par adresse ip par période de temps. Indiquer 0 ou vide pour désactiver."
+msgid ""
+"Maximum number of comments allowed per IP address within the time period. "
+"Set 0 or empty to disable."
+msgstr ""
+"Nombre maximum de commentaires autorisés par adresse ip par période de "
+"temps. Indiquer 0 ou vide pour désactiver."
 
 #: src/Form/SettingsFieldset.php:342
 msgid "Rate limit: period (minutes)"
@@ -903,16 +1023,30 @@ msgid "Time window in minutes for the rate limit."
 msgstr "Fenêtre en minutes pour le taux limite."
 
 #: src/Form/SettingsFieldset.php:406
-msgid "This text will be shown beside the legal checkbox. Let empty if you don’t want to use a legal agreement."
-msgstr "Ce texte sera affiché à côté de la case à cocher pour l’acceptation des conditions. Laisser vide si vous ne voulez pas imposer des conditions d’utilisation."
+msgid ""
+"This text will be shown beside the legal checkbox. Let empty if you don’t "
+"want to use a legal agreement."
+msgstr ""
+"Ce texte sera affiché à côté de la case à cocher pour l’acceptation des "
+"conditions. Laisser vide si vous ne voulez pas imposer des conditions "
+"d’utilisation."
 
 #: src/Form/SettingsFieldset.php:423
 msgid "Shortcuts to group comments by item sets"
 msgstr "Raccourcis pour grouper des commentaires par collection"
 
 #: src/Form/SettingsFieldset.php:424
-msgid "A group allows to separate comments that have different purposes, fo example comments to identify and generic comments. The url will be \"?group={name}\". Set a list a name, then a \"=\", then a list of item set ids. The special group \"none\" allows to get comments without group."
-msgstr "Un groupe permet de séparer les commentaires qui ont des finalités différentes, par exemple des commentaires pour identifier et des commentaires génériques. L’url sera \"?group={name}\". Indiquer le nom de la liste, puis un \"=\", puis une liste de collections. Le groupe spécial \"none\" permet de récupérer les commentaires sans groupe."
+msgid ""
+"A group allows to separate comments that have different purposes, fo example "
+"comments to identify and generic comments. The url will be \"?group={name}"
+"\". Set a list a name, then a \"=\", then a list of item set ids. The "
+"special group \"none\" allows to get comments without group."
+msgstr ""
+"Un groupe permet de séparer les commentaires qui ont des finalités "
+"différentes, par exemple des commentaires pour identifier et des "
+"commentaires génériques. L’url sera \"?group={name}\". Indiquer le nom de la "
+"liste, puis un \"=\", puis une liste de collections. Le groupe spécial "
+"\"none\" permet de récupérer les commentaires sans groupe."
 
 #: src/Form/QuickSearchForm.php:44
 msgid "User by id"
@@ -1053,11 +1187,15 @@ msgstr "Accès interdit : pas d’agent utilisateur."
 
 #: src/Controller/AbstractCommentController.php:93
 msgid "The url to add comment was accessed without managed resource."
-msgstr "L’url pour ajouter un commentaire a été appelée sans indication de la ressource."
+msgstr ""
+"L’url pour ajouter un commentaire a été appelée sans indication de la "
+"ressource."
 
 #: src/Controller/AbstractCommentController.php:108
 msgid "The url to add comment was accessed without resource id."
-msgstr "L’url pour ajouter un commentaire a été appelée sans l’identifiant de la ressource."
+msgstr ""
+"L’url pour ajouter un commentaire a été appelée sans l’identifiant de la "
+"ressource."
 
 #: src/Controller/AbstractCommentController.php:115
 msgid "The url to add comment was accessed without resource."
@@ -1163,7 +1301,9 @@ msgstr "Akismet n’est pas disponible : il faut l’installer."
 
 #: src/Controller/AbstractCommentController.php:907
 msgid "Rate limit exceeded for IP {ip}: {count} comments in {period} minutes."
-msgstr "Taux limite dépassé pour l’ip {ip} : {count} commentaires en {period} minutes."
+msgstr ""
+"Taux limite dépassé pour l’ip {ip} : {count} commentaires en {period} "
+"minutes."
 
 #: src/Controller/AbstractCommentController.php:911
 msgid "Too many comments. Please wait before posting again."
@@ -1279,8 +1419,16 @@ msgstr ""
 "{comment}"
 
 #: config/module.config.php:338
-msgid "<p>I agree with <a rel=\"license\" href=\"#\" target=\"_blank\">terms of use</a> and I accept to free my contribution under the license <a rel=\"license\" href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\">CC BY-SA</a>.</p>"
-msgstr "<p>J’accepte les <a rel=\"license\" href=\"#\" target=\"_blank\">conditions d’utilisation</a> et j’accepte de libérer ma contribution sous licence <a rel=\"license\" href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\">CC BY-SA</a>.</p>"
+msgid ""
+"<p>I agree with <a rel=\"license\" href=\"#\" target=\"_blank\">terms of "
+"use</a> and I accept to free my contribution under the license <a "
+"rel=\"license\" href=\"https://creativecommons.org/licenses/by-sa/3.0/\" "
+"target=\"_blank\">CC BY-SA</a>.</p>"
+msgstr ""
+"<p>J’accepte les <a rel=\"license\" href=\"#\" target=\"_blank\">conditions "
+"d’utilisation</a> et j’accepte de libérer ma contribution sous licence <a "
+"rel=\"license\" href=\"https://creativecommons.org/licenses/by-sa/3.0/\" "
+"target=\"_blank\">CC BY-SA</a>.</p>"
 
 #~ msgid "Add a comment"
 #~ msgstr "Ajouter un commentaire"
@@ -1300,8 +1448,12 @@ msgstr "<p>J’accepte les <a rel=\"license\" href=\"#\" target=\"_blank\">condi
 #~ msgid "SERVER_ADDR"
 #~ msgstr "SERVER_ADDR"
 
-#~ msgid "A comment was added to resource #{resource_id} ({resource_url}) by {name} <{email}}>."
-#~ msgstr "Un commentaire a été ajouté à la ressource #{resource_id} ({resource_url}) par {name} <{email}}>."
+#~ msgid ""
+#~ "A comment was added to resource #{resource_id} ({resource_url}) by {name} "
+#~ "<{email}}>."
+#~ msgstr ""
+#~ "Un commentaire a été ajouté à la ressource #{resource_id} "
+#~ "({resource_url}) par {name} <{email}}>."
 
 #~ msgid "Comment: {msg}"
 #~ msgstr "Commentaire : {msg}"
@@ -1310,8 +1462,12 @@ msgstr "<p>J’accepte les <a rel=\"license\" href=\"#\" target=\"_blank\">condi
 #~ msgstr "Impossible d’envoyer un courriel après commentaire."
 
 #, php-format
-#~ msgid "I agree with %sterms of use%s and I accept to free my contribution under the licence %sCC\\u{a0}BY-SA%s."
-#~ msgstr "J’accepte les %sconditions d’utilisation%s et j’accepte de libérer ma contribution sous licence %sCC BY-SA%s."
+#~ msgid ""
+#~ "I agree with %sterms of use%s and I accept to free my contribution under "
+#~ "the licence %sCC\\u{a0}BY-SA%s."
+#~ msgstr ""
+#~ "J’accepte les %sconditions d’utilisation%s et j’accepte de libérer ma "
+#~ "contribution sous licence %sCC BY-SA%s."
 
 #, fuzzy
 #~ msgid "value_options"
@@ -1323,8 +1479,12 @@ msgstr "<p>J’accepte les <a rel=\"license\" href=\"#\" target=\"_blank\">condi
 #~ msgid "Append automatically to item set page"
 #~ msgstr "Ajouter automatiquement à la page de collection"
 
-#~ msgid "If unchecked, the comments can be added via the helper in the theme in any page."
-#~ msgstr "Si décoché, les commentaires peuvent être ajoutés via un \"helper\" dans le thème sur n’importe quelle page."
+#~ msgid ""
+#~ "If unchecked, the comments can be added via the helper in the theme in "
+#~ "any page."
+#~ msgstr ""
+#~ "Si décoché, les commentaires peuvent être ajoutés via un \"helper\" dans "
+#~ "le thème sur n’importe quelle page."
 
 #~ msgid "Append automatically to item page"
 #~ msgstr "Ajouter automatiquement sur la page de contenu"
@@ -1351,5 +1511,8 @@ msgstr "<p>J’accepte les <a rel=\"license\" href=\"#\" target=\"_blank\">condi
 #~ msgid "Use threaded comments"
 #~ msgstr "Afficher les commentaires en fil"
 
-#~ msgid "If checked, the replies will be displayed indented below the comment."
-#~ msgstr "Si coché, les réponses seront affichées sous le commentaire parent avec une indentation."
+#~ msgid ""
+#~ "If checked, the replies will be displayed indented below the comment."
+#~ msgstr ""
+#~ "Si coché, les réponses seront affichées sous le commentaire parent avec "
+#~ "une indentation."
