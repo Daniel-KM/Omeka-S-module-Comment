@@ -540,7 +540,10 @@ class Module extends AbstractModule
             $resourceIds = [$resource->getId()];
             $first = $resource;
         }
-        if (empty($resourceIds)) {
+        // The cache is indexed by commented resource, so a user search (owner
+        // select of each resource form) would load all their comments for
+        // nothing and mix ids of users and resources.
+        if (empty($resourceIds) || $first instanceof \Omeka\Entity\User) {
             return;
         }
 
